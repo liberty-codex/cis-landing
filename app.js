@@ -35,7 +35,6 @@
       .from(['.pill', '.hero__lead', '.hero__actions'], { opacity: 0, duration: 0.9, stagger: 0.08 }, 0.6);
 
     mm.add('(min-width: 901px)', () => {
-      root.classList.remove('no-pin');
 
       /* Parallaxe au curseur : chaque cadre réagit selon sa profondeur */
       const movers = frames.map((el) => ({ el, d: +el.dataset.depth, x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3.out' }), y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3.out' }) }));
@@ -45,41 +44,9 @@
       };
       $('.hero').addEventListener('pointermove', onMove);
 
-      /* Au défilement, la scène s'ouvre : les cadres s'écartent à des vitesses différentes */
-      frames.forEach((el) => {
-        const d = +el.dataset.depth;
-        gsap.to(el, { yPercent: -60 * d, scale: 1 + d * 0.08, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      });
-      gsap.to('.hero__copy', { y: -80, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
-
-      /* 4 · Approche : une scène épinglée, trois portes */
-      const pin = $('[data-pillars]');
-      const words = $$('.pillars__words li', pin), imgs = $$('.pillars__media img', pin), arts = $$('.pillars__texts article', pin), dots = $$('.pillars__progress i', pin);
-      const setP = (i) => [words, imgs, arts, dots].forEach((g) => g.forEach((el, k) => el.classList.toggle('is-on', k === i)));
-      setP(0);
-      ScrollTrigger.create({ trigger: pin, start: 'top top', end: '+=220%', pin: true, scrub: true, onUpdate: (s) => setP(Math.min(2, Math.floor(s.progress * 3))) });
-
-      /* 6 · Activités : la verticale devient horizontale */
-      const track = $('.acts__track');
-      const dist = () => track.scrollWidth - innerWidth;
-      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '[data-acts]', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: (s) => $('.acts__bar').style.setProperty('--p', s.progress.toFixed(3)) } });
-      $$('.act--img img').forEach((img) => gsap.fromTo(img, { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-acts]', start: 'top top', end: () => '+=' + dist(), scrub: true } }));
-
-      /* 7 · Parcours : les trois chemins se tracent depuis le même point */
-      $$('.paths__svg path').forEach((p, i) => {
-        const L = p.getTotalLength();
-        gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '[data-paths]', start: 'top 75%', end: 'bottom 55%', scrub: true } });
-      });
-      gsap.from('.path', { opacity: 0, x: 30, stagger: 0.15, scrollTrigger: { trigger: '[data-paths]', start: 'top 65%' } });
     });
 
     mm.add('(max-width: 900px)', () => { root.classList.add('no-pin'); });
-
-    /* 3 · Pourquoi : la question en cours de lecture s'allume */
-    $$('[data-focus-list] li').forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 40%', toggleClass: 'is-on' }));
-
-    /* Profondeurs au défilement (contribuer, jeunes femmes) */
-    $$('[data-depth-scroll]').forEach((el) => gsap.to(el, { yPercent: +el.dataset.depthScroll * 100, ease: 'none', scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
 
     /* 9 · Construction : la ligne avance, les étapes s'allument */
     const line = $('[data-line]');
@@ -103,22 +70,6 @@
         if (moved) drawNetwork(true);
       });
     }
-
-    /* 11 · Finale : les visages des sections convergent autour de l'invitation */
-    const orbit = $('[data-orbit]'); const pics = $$('img', orbit); let prog = 0, spin = 0;
-    const place = () => {
-      if (innerWidth <= 900) return; const w = orbit.clientWidth, h = orbit.clientHeight; const mobile = false;
-      const rx = mobile ? w * 0.4 : Math.max(w * 0.44, 520), ry = mobile ? h * 0.44 : h * 0.43; const far = Math.max(w, h) * 0.85;
-      pics.forEach((p, i) => {
-        const a = (i / pics.length) * Math.PI * 2 + spin - Math.PI / 2;
-        const kx = far + (rx - far) * prog, ky = far + (ry - far) * prog;
-        p.style.transform = `translate(-50%,-50%) translate(${(Math.cos(a) * kx).toFixed(1)}px, ${(Math.sin(a) * ky).toFixed(1)}px) rotate(${((i % 2 ? 1 : -1) * 4 * (1 - prog)).toFixed(2)}deg)`;
-        p.style.opacity = (0.25 + 0.75 * prog).toFixed(2);
-      });
-    };
-    ScrollTrigger.create({ trigger: '.finale', start: 'top bottom', end: 'center center', scrub: true, onUpdate: (s) => { prog = s.progress; place(); } });
-    gsap.ticker.add(() => { if (!ScrollTrigger.isInViewport(orbit)) return; spin += 0.0012; place(); });
-    place();
 
     addEventListener('load', () => ScrollTrigger.refresh());
   }

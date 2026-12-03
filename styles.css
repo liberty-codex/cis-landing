@@ -115,9 +115,6 @@ a{color:var(--accent-t)}
 .why__list li{padding:clamp(36px,8vh,90px) 0;border-top:1px solid var(--line);transition:opacity .5s}
 .why__list h3{font:700 clamp(30px,3.4vw,52px)/1 var(--f-d);letter-spacing:-.03em;color:var(--ink)}
 .why__list p{margin-top:16px;font-size:18px;line-height:1.65;color:var(--ink-2);max-width:44ch}
-.js .why__list li{opacity:.22}
-.js .why__list li.is-on{opacity:1}
-.js .why__list li.is-on h3{color:var(--blue)}
 .why__close{margin-top:clamp(56px,8vw,110px);font-size:clamp(18px,1.6vw,22px);line-height:1.6;color:var(--ink);max-width:none}
 @media (max-width:900px){.why__in{grid-template-columns:1fr}.why__pin{position:relative;top:0}.why__list{padding-top:0}.js .why__list li{opacity:1}}
 
@@ -340,3 +337,46 @@ a{color:var(--accent-t)}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+/* ===== VERSION SIMPLIFIÉE : lecture d'abord ===== */
+.why{padding:clamp(80px,9vw,130px) 0}
+.why__list{padding-top:0}
+.why__list li{padding:28px 0}
+.why__list h3{font-size:clamp(24px,2.2vw,32px)}
+.why__list p{font-size:16px}
+/* approche : trois colonnes lisibles d'un coup d'œil */
+.pillars__pin{height:auto!important;display:block!important;padding:48px var(--pad) clamp(80px,9vw,130px)!important}
+.pillars__words,.pillars__media,.pillars__progress{display:none!important}
+.pillars__texts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.pillars__texts article{grid-area:auto!important;align-self:start!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+.pillars__texts article::before{content:"";display:block;aspect-ratio:4/3;border-radius:var(--r);background-size:cover;background-position:50% 25%;margin-bottom:8px}
+.pillars__texts article:nth-child(1)::before{background-image:url(img/orienter-800.webp)}
+.pillars__texts article:nth-child(2)::before{background-image:url(img/vr-800.webp)}
+.pillars__texts article:nth-child(3)::before{background-image:url(img/diplomes-1200.webp)}
+.pillars__texts h3{color:var(--accent)!important;font-size:clamp(28px,2.6vw,38px)!important}
+.pillars__intro{padding-top:clamp(80px,9vw,130px)}
+.pillars__intro .sr-only{position:static;width:auto;height:auto;clip:auto;white-space:normal;font:800 clamp(40px,5.4vw,80px)/.95 var(--f-d);letter-spacing:-.04em;color:var(--cream);grid-column:1/-1;order:-1}
+@media (max-width:900px){.pillars__texts{grid-template-columns:1fr;gap:48px}}
+/* activités : une grille qu'on parcourt sans effort */
+.acts__pin{height:auto!important;padding:clamp(80px,9vw,130px) 0!important;display:block!important}
+.acts__track{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px!important;width:auto!important;max-width:1320px;margin:0 auto;transform:none!important;overflow:visible!important;padding-bottom:0!important}
+.acts__intro{grid-column:1/-1;width:auto!important;max-width:760px;margin-bottom:24px}
+.act,.act--img,.act--tall,.act--low,.act--wide,.act--type{width:auto!important;height:auto!important;margin:0!important;align-self:stretch!important}
+.act--img{min-height:340px}
+.act--type{min-height:0}
+.acts__bar{display:none!important}
+/* parcours : trois colonnes, sans tracé animé */
+.paths__map{height:auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+.paths__svg,.paths__origin{display:none!important}
+.path{position:static!important;width:auto!important;border-top:3px solid var(--blue);padding:22px 0 0!important;border-left:0!important}
+.path--3{border-top-color:var(--accent)}
+@media (max-width:900px){.paths__map{grid-template-columns:1fr;padding-left:var(--pad)!important}}
+/* contribuer : composition fixe */
+.give__scene{min-height:520px}
+/* finale : un bandeau de visages, l'invitation au centre */
+.finale{min-height:0!important;display:flex!important;flex-direction:column;gap:44px;padding:clamp(90px,10vw,140px) var(--pad)!important}
+.finale__orbit{position:relative!important;inset:auto!important;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;order:-1}
+.finale__orbit img{position:static!important;width:clamp(64px,9vw,130px)!important;transform:none!important;opacity:1!important}
+@media (max-width:900px){.finale__orbit img:nth-child(n+5){display:none}}
+.paths,.net,.faq,.build{padding-top:clamp(80px,9vw,130px)!important}
+.paths,.faq,.build{padding-bottom:clamp(80px,9vw,130px)!important}
