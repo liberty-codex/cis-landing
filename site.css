@@ -213,3 +213,17 @@
 .role{border-radius:var(--fr-s)!important}
 .form{border-radius:var(--fr-s)}
 @media (max-width:900px){.net{width:80%!important}}
+
+/* contacts en icônes */
+.ico{width:18px;height:18px;flex:none}
+.ico-list{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ico-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.ico-link:hover span{text-decoration:underline}
+.foot .ico-link{color:#DCE4FB}
+.card-contact .ico-link{color:#DCE4FB}
+.ico-btns{display:flex;gap:10px}
+.ico-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);transition:transform .3s var(--ease),background-color .25s,color .25s}
+.ico-btn .ico{width:22px;height:22px}
+.ico-btn:hover{transform:translateY(-2px);background:var(--ink);color:var(--cream)}
+.ico-btn--wa{background:#1FA855;color:#fff;box-shadow:none}.ico-btn--wa:hover{background:#178a45;color:#fff}
+.infos .ico-link{color:var(--accent-t)}
