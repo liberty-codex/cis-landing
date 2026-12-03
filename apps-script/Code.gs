@@ -171,7 +171,13 @@ function sendWelcome_(row) {
     id: sh.getRange(row, COL['ID']).getValue()
   };
   var fill = function (s) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; }); };
-  MailApp.sendEmail({ to: email, subject: fill(t.subject), body: fill(t.body), name: 'Calavi Innov Space', replyTo: 'calavi.innovspace@gmail.com' });
+  try {
+    MailApp.sendEmail({ to: email, subject: fill(t.subject), body: fill(t.body), name: 'Calavi Innov Space', replyTo: 'calavi.innovspace@gmail.com' });
+  } catch (err) {
+    box.setValue(false); box.setNote('Envoi impossible : ' + err.message);
+    console.error(err);
+    return false;
+  }
   stamp.setValue(new Date()).setNumberFormat('dd/MM/yyyy HH:mm');
   box.setValue(true).clearNote();
   return true;
@@ -272,6 +278,11 @@ function reparer() {
   PropertiesService.getScriptProperties().setProperty('COUNTER', String(n));
   sh.getRange(2, COL['Date'], max - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
   console.log(keep.length + ' ligne(s) gardée(s), compteur à ' + n);
+}
+
+/** À lancer une fois pour autoriser l'envoi de mails (n'envoie rien). */
+function autoriserMail() {
+  console.log('Mails encore possibles aujourd\'hui : ' + MailApp.getRemainingDailyQuota());
 }
 
 /** Installe le déclencheur qui envoie le mail quand on coche la case. À lancer une fois. */
