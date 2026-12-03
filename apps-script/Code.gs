@@ -1,24 +1,49 @@
 /**
- * Calavi Innov Space · réception des candidatures bénévoles
+ * Calavi Innov Space · candidatures bénévoles
  * Application web Google Apps Script reliée à un tableur Google Sheets.
  *
- * Aucune clé ni identifiant n'est exposé dans le site : le formulaire n'envoie
- * que les réponses. Le tableur de destination est défini par la propriété
- * de script SHEET_ID (Paramètres du projet > Propriétés du script).
- * Pour changer de tableur, il suffit de modifier SHEET_ID puis de lancer setup().
+ * Le site n'envoie que les réponses du formulaire : aucune clé ni aucun identifiant
+ * Google n'est exposé. Le tableur de destination est défini par la propriété de script
+ * SHEET_ID (Paramètres du projet > Propriétés du script). Pour changer de tableur,
+ * modifier SHEET_ID puis lancer setup().
+ *
+ * Mail aux candidats retenus : dans l'onglet « Candidatures », passer le statut à
+ * « Retenue » puis cocher la case « Envoyer le mail ». Le mail part depuis le compte
+ * du script, la date d'envoi s'inscrit dans « Mail envoyé le », et la case ne peut plus
+ * renvoyer le même mail. Le texte du mail se modifie dans l'onglet « Modèle mail ».
  */
 
 var SHEET_NAME = 'Candidatures';
+var TEMPLATE_SHEET = 'Modèle mail';
 var CLOSE_AT = new Date('2026-12-15T00:00:00+01:00'); // après le 14 décembre 2026
 var STATUTS = ['Nouvelle candidature', 'En cours d\'examen', 'Entretien', 'Retenue', 'Non retenue'];
 var POSTES = ['Graphisme', 'Community Management', 'Vidéaste', 'Motion Design', 'Chargé(e) de partenariats et de mobilisation des ressources'];
 var NIVEAUX = ['Débutant', 'Intermédiaire', 'Avancé'];
 var DISPOS = ['En semaine', 'Le week-end', 'En semaine et le week-end', 'Variable'];
 var PRESENTIEL = ['Oui', 'Parfois', 'Non'];
-var HEADERS = ['ID', 'Date', 'Nom et prénom', 'E-mail', 'WhatsApp', 'Ville', 'Âge', 'LinkedIn / Portfolio',
-  'Poste souhaité', 'Niveau', 'Compétences et outils', 'Motivation', 'Lien réalisations',
-  'Disponibilité hebdo', 'Heures / semaine', 'Présentiel Abomey-Calavi', 'Date de début', 'Pourquoi CIS',
-  'Consentement', 'Statut', 'Réf. envoi'];
+var HEADERS = ['ID', 'Date', 'Prénom', 'Nom', 'E-mail', 'WhatsApp', 'Ville', 'Âge', 'LinkedIn / Portfolio',
+  'Poste souhaité', 'Niveau', 'Compétences et outils', 'Lien réalisations', 'Motivation', 'Pourquoi CIS',
+  'Disponibilité hebdo', 'Heures / semaine', 'Date de début', 'Présentiel Abomey-Calavi',
+  'Consentement', 'Statut', 'Envoyer le mail', 'Mail envoyé le', 'Réf. envoi'];
+var COL = {}; HEADERS.forEach(function (h, i) { COL[h] = i + 1; });
+
+var DEFAULT_SUBJECT = 'Bienvenue dans l\'équipe bénévole de Calavi Innov Space';
+var DEFAULT_BODY = [
+  'Bonjour {prenom},',
+  '',
+  'Ta candidature pour le rôle « {poste} » a été retenue. Merci d\'avoir répondu à l\'appel à bénévoles de Calavi Innov Space.',
+  '',
+  'Nous allons te contacter sur WhatsApp dans les prochains jours pour fixer un premier échange avec l\'équipe : présentation du projet, de ton pôle et de notre façon de travailler ensemble.',
+  '',
+  'D\'ici là, si tu as une question, réponds simplement à ce mail ou écris-nous sur WhatsApp au +229 01 94 56 81 82.',
+  '',
+  'Ton identifiant de candidature : {id}',
+  '',
+  'À très vite,',
+  'L\'équipe Calavi Innov Space'
+].join('\n');
+
+/* ---------- Réception des candidatures ---------- */
 
 function doGet() {
   return json_({ ok: true, service: 'CIS bénévoles' });
@@ -56,10 +81,11 @@ function doPost(e) {
       var n = Number(props.getProperty('COUNTER') || '0') + 1;
       props.setProperty('COUNTER', String(n));
       id = 'CIS-BEN-26-' + ('000' + n).slice(-4);
-      sh.appendRow([id, new Date(), v.nom, v.email, v.whatsapp, v.ville, v.age, v.lien,
-        v.poste, v.niveau, v.competences, v.motivation, v.realisations,
-        v.dispo, v.heures, v.presentiel, v.debut, v.pourquoi,
-        'Oui', STATUTS[0], ref].map(safe_));
+      var row = [id, new Date(), v.prenom, v.nom, v.email, v.whatsapp, v.ville, v.age, v.lien,
+        v.poste, v.niveau, v.competences, v.realisations, v.motivation, v.pourquoi,
+        v.dispo, v.heures, v.debut, v.presentiel,
+        'Oui', STATUTS[0], false, '', ref].map(safe_);
+      sh.appendRow(row);
       SpreadsheetApp.flush();
     } finally {
       lock.releaseLock();
@@ -75,7 +101,13 @@ function doPost(e) {
 
 function validate_(d) {
   var e = [], o = {};
-  o.nom = clean_(d.nom, 120); if (o.nom.length < 3) e.push('nom');
+  o.prenom = clean_(d.prenom, 60);
+  o.nom = clean_(d.nom, 60);
+  if (!o.prenom && o.nom.indexOf(' ') > 0) { // ancien format : « Nom et prénom » dans un seul champ
+    o.prenom = o.nom.split(' ')[0]; o.nom = o.nom.split(' ').slice(1).join(' ');
+  }
+  if (o.prenom.length < 2) e.push('prenom');
+  if (o.nom.length < 2) e.push('nom');
   o.email = clean_(d.email, 160); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) e.push('email');
   o.whatsapp = clean_(d.whatsapp, 25); var digits = o.whatsapp.replace(/\D/g, '');
   if (!/^\+?[\d\s.()-]+$/.test(o.whatsapp) || digits.length < 8 || digits.length > 15) e.push('whatsapp');
@@ -85,18 +117,77 @@ function validate_(d) {
   o.poste = clean_(d.poste, 120); if (POSTES.indexOf(o.poste) < 0) e.push('poste');
   o.niveau = clean_(d.niveau, 20); if (NIVEAUX.indexOf(o.niveau) < 0) e.push('niveau');
   o.competences = clean_(d.competences, 1000);
-  o.motivation = clean_(d.motivation, 2000); if (o.motivation.length < 30) e.push('motivation');
   o.realisations = clean_(d.realisations, 300); if (o.realisations && !/^https?:\/\/\S+\.\S{2,}$/i.test(o.realisations)) e.push('realisations');
+  o.motivation = clean_(d.motivation, 2000); if (o.motivation.length < 30) e.push('motivation');
+  o.pourquoi = clean_(d.pourquoi, 1500);
   o.dispo = clean_(d.dispo, 40); if (DISPOS.indexOf(o.dispo) < 0) e.push('dispo');
   o.heures = clean_(d.heures, 3); if (!(/^\d+$/.test(o.heures) && +o.heures >= 1 && +o.heures <= 60)) e.push('heures');
-  o.presentiel = clean_(d.presentiel, 10); if (PRESENTIEL.indexOf(o.presentiel) < 0) e.push('presentiel');
   o.debut = clean_(d.debut, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(o.debut)) e.push('debut');
-  o.pourquoi = clean_(d.pourquoi, 1500);
+  o.presentiel = clean_(d.presentiel, 10); if (PRESENTIEL.indexOf(o.presentiel) < 0) e.push('presentiel');
   if (d.consent !== true) e.push('consent');
-  return { errors: e, email: o.email, nom: o.nom, whatsapp: o.whatsapp, ville: o.ville, age: o.age, lien: o.lien,
-    poste: o.poste, niveau: o.niveau, competences: o.competences, motivation: o.motivation, realisations: o.realisations,
-    dispo: o.dispo, heures: o.heures, presentiel: o.presentiel, debut: o.debut, pourquoi: o.pourquoi };
+  o.errors = e;
+  return o;
 }
+
+/* ---------- Mail aux candidats retenus ---------- */
+
+// Déclencheur installé par installerDeclencheur() : réagit quand on coche « Envoyer le mail ».
+function onEditInstalled(e) {
+  var r = e && e.range;
+  if (!r || r.getSheet().getName() !== SHEET_NAME) return;
+  if (r.getColumn() !== COL['Envoyer le mail'] || r.getRow() < 2) return;
+  for (var i = 0; i < r.getNumRows(); i++) {
+    var row = r.getRow() + i;
+    if (r.getSheet().getRange(row, COL['Envoyer le mail']).getValue() === true) sendWelcome_(row);
+  }
+}
+
+// Menu « CIS » du tableur : envoie le mail à tous les retenus qui ne l'ont pas encore reçu.
+function envoyerAuxRetenus() {
+  var sh = sheet_(), last = sh.getLastRow(), sent = 0;
+  for (var row = 2; row <= last; row++) {
+    var statut = sh.getRange(row, COL['Statut']).getValue();
+    var deja = sh.getRange(row, COL['Mail envoyé le']).getValue();
+    if (statut === 'Retenue' && !deja) { if (sendWelcome_(row)) sent++; }
+  }
+  try { SpreadsheetApp.getUi().alert(sent + ' mail(s) envoyé(s).'); } catch (e) { console.log(sent + ' mail(s) envoyé(s).'); }
+}
+
+function sendWelcome_(row) {
+  var sh = sheet_();
+  var box = sh.getRange(row, COL['Envoyer le mail']);
+  var stamp = sh.getRange(row, COL['Mail envoyé le']);
+  var statut = sh.getRange(row, COL['Statut']).getValue();
+  if (stamp.getValue()) { box.setValue(true); return false; } // déjà envoyé : jamais deux fois
+  if (statut !== 'Retenue') { box.setValue(false); box.setNote('Le mail ne part que si le statut est « Retenue ».'); return false; }
+  var email = String(sh.getRange(row, COL['E-mail']).getValue()).trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { box.setValue(false); box.setNote('Adresse e-mail invalide.'); return false; }
+  var t = template_();
+  var vars = {
+    prenom: sh.getRange(row, COL['Prénom']).getValue(),
+    nom: sh.getRange(row, COL['Nom']).getValue(),
+    poste: sh.getRange(row, COL['Poste souhaité']).getValue(),
+    id: sh.getRange(row, COL['ID']).getValue()
+  };
+  var fill = function (s) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; }); };
+  MailApp.sendEmail({ to: email, subject: fill(t.subject), body: fill(t.body), name: 'Calavi Innov Space', replyTo: 'calavi.innovspace@gmail.com' });
+  stamp.setValue(new Date()).setNumberFormat('dd/MM/yyyy HH:mm');
+  box.setValue(true).clearNote();
+  return true;
+}
+
+function template_() {
+  var ss = sheet_().getParent();
+  var t = ss.getSheetByName(TEMPLATE_SHEET);
+  if (!t) return { subject: DEFAULT_SUBJECT, body: DEFAULT_BODY };
+  return { subject: t.getRange('B1').getValue() || DEFAULT_SUBJECT, body: t.getRange('B2').getValue() || DEFAULT_BODY };
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('CIS').addItem('Envoyer le mail à tous les retenus', 'envoyerAuxRetenus').addToUi();
+}
+
+/* ---------- Outils ---------- */
 
 function clean_(v, max) {
   if (v === null || v === undefined) return '';
@@ -119,7 +210,9 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** À lancer une fois depuis l'éditeur (et après tout changement de SHEET_ID). */
+/* ---------- Installation (à lancer depuis l'éditeur) ---------- */
+
+/** Prépare les onglets. À relancer après tout changement de SHEET_ID. */
 function setup() {
   var sh = sheet_();
   var ss = sh.getParent();
@@ -129,11 +222,34 @@ function setup() {
     if (f && f.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(f);
   });
   if (sh.getLastRow() <= 1) PropertiesService.getScriptProperties().setProperty('COUNTER', '0');
+  if (sh.getMaxColumns() < HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADERS.length - sh.getMaxColumns());
+  sh.getRange(1, 1, 1, sh.getMaxColumns()).clearDataValidations();
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#1B3FC4').setFontColor('#FFFFFF');
   sh.setFrozenRows(1);
-  var col = HEADERS.indexOf('Statut') + 1;
-  var rule = SpreadsheetApp.newDataValidation().requireValueInList(STATUTS, true).setAllowInvalid(false).build();
-  sh.getRange(2, col, sh.getMaxRows() - 1, 1).setDataValidation(rule);
-  sh.getRange(2, 2, sh.getMaxRows() - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  var rows = sh.getMaxRows() - 1;
+  sh.getRange(2, 1, rows, HEADERS.length).clearDataValidations();
+  sh.getRange(2, COL['Statut'], rows, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUTS, true).setAllowInvalid(false).build());
+  sh.getRange(2, COL['Envoyer le mail'], rows, 1).insertCheckboxes();
+  sh.getRange(2, COL['Date'], rows, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  sh.getRange(1, COL['Envoyer le mail'], 1, 2).setBackground('#FF6B1A').setFontColor('#121A2B');
   sh.autoResizeColumns(1, HEADERS.length);
+
+  var t = ss.getSheetByName(TEMPLATE_SHEET) || ss.insertSheet(TEMPLATE_SHEET);
+  if (!t.getRange('B1').getValue()) {
+    t.getRange('A1:B2').setValues([['Objet', DEFAULT_SUBJECT], ['Message', DEFAULT_BODY]]);
+    t.getRange('A4').setValue('Variables utilisables : {prenom} {nom} {poste} {id}. Modifier le texte en B1 et B2, il sera utilisé pour les prochains envois.');
+    t.getRange('A1:A2').setFontWeight('bold');
+    t.setColumnWidth(1, 110); t.setColumnWidth(2, 640);
+    t.getRange('B2').setWrap(true).setVerticalAlignment('top');
+  }
+}
+
+/** Installe le déclencheur qui envoie le mail quand on coche la case. À lancer une fois. */
+function installerDeclencheur() {
+  ScriptApp.getProjectTriggers().forEach(function (tr) {
+    if (['onEditInstalled', 'onOpen'].indexOf(tr.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(tr);
+  });
+  var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  ScriptApp.newTrigger('onEditInstalled').forSpreadsheet(id).onEdit().create();
+  ScriptApp.newTrigger('onOpen').forSpreadsheet(id).onOpen().create();
 }
