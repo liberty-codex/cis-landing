@@ -31,19 +31,23 @@
 </header>
 <main id="contenu">
 
-<section class="hh" aria-labelledby="t-hero">
-  <div class="hh__frame">
-    <div class="hh__bg"><img src="img/x-hero-2400.webp" srcset="img/x-hero-1200.webp 1200w, img/x-hero-2400.webp 2400w" sizes="100vw" alt="Cinq jeunes assis sur des marches rouges, ordinateurs portables sur les genoux, l'un d'eux prend un selfie du groupe" fetchpriority="high" decoding="async"></div>
-    <div class="hh__in">
-      <h1 id="t-hero">Un espace pour apprendre en faisant, <em>ensemble.</em></h1>
-      <div class="hh__side">
+<section class="stage" aria-labelledby="t-hero">
+  <div class="stage__frame" id="stageFrame">
+    <div class="stage__bg" data-depth="0.4"><img src="img/x-hero-2400.webp" srcset="img/x-hero-1200.webp 1200w, img/x-hero-2400.webp 2400w" sizes="100vw" alt="Cinq jeunes assis sur des marches rouges, ordinateurs portables sur les genoux, l'un d'eux prend un selfie du groupe" fetchpriority="high" decoding="async"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+    
+        <div class="stage__bottom">
+      <h1 id="t-hero" class="stage__title"><span class="ln"><span>Un espace pour</span></span> <span class="ln"><span>apprendre en faisant,</span></span> <span class="ln"><span><em>ensemble.</em></span></span></h1>
+      <div class="stage__side">
         <p>Calavi Innov Space est une initiative portée par des jeunes d'Abomey-Calavi, pour les jeunes de la commune. Quelle que soit votre filière, vous pourrez y accéder à des outils, participer à des ateliers et à des projets, rencontrer d'autres disciplines et donner forme à vos idées.</p>
-        <div class="hh__acts">
+        <div class="stage__acts">
           <a class="pillbtn" href="/sengager#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13.5M13 6.5 18.5 12 13 17.5"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13.5M13 6.5 18.5 12 13 17.5"/></svg></i></a>
           <a class="textlink" href="/activites">Découvrir les activités</a>
         </div>
+        <p class="stage__more">Vous voulez transmettre ou soutenir le projet&nbsp;? <a href="/benevoles">Devenir bénévole ou mentor</a> · <a href="/partenaires">Devenir partenaire</a></p>
       </div>
     </div>
+    <a class="stage__cue" href="#objectifs" aria-label="Descendre vers les objectifs"><span></span></a>
   </div>
 </section>
 
@@ -120,18 +124,20 @@
   </div>
 </section>
 
-<section class="hs hs--end" aria-labelledby="t-fin">
-  <div class="hs__in hend">
-    <div class="hend__txt">
+<section class="finale" aria-labelledby="t-fin">
+  <div class="finale__frame" id="finFrame">
+    <img class="finale__img" src="img/x-ensemble-2400.webp" srcset="img/x-ensemble-1200.webp 1200w, img/x-ensemble-2400.webp 2400w" sizes="100vw" alt="Trois jeunes femmes rient ensemble, bras dessus bras dessous" loading="lazy" decoding="async">
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="finale__giant" aria-hidden="true">ensemble.</p>
+    <div class="finale__body">
       <h2 id="t-fin">Construisons-le <em>ensemble.</em></h2>
       <p>Calavi Innov Space se construit avec et pour les jeunes d'Abomey-Calavi. Vous voulez apprendre, explorer, expérimenter&nbsp;? Rejoignez la communauté. Vous avez des compétences à partager&nbsp;? Devenez bénévole ou mentor. Votre organisation veut contribuer&nbsp;? Parlons-en.</p>
-      <div class="hend__acts">
+      <div class="finale__acts">
         <a class="pillbtn" href="/sengager#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13.5M13 6.5 18.5 12 13 17.5"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13.5M13 6.5 18.5 12 13 17.5"/></svg></i></a>
-        <a class="textlink" href="/benevoles">Devenir bénévole ou mentor</a>
-        <a class="textlink" href="/partenaires">Devenir partenaire</a>
+        <a class="pillbtn pillbtn--ghost" href="/benevoles"><span>Devenir bénévole ou mentor</span></a>
+        <a class="pillbtn pillbtn--ghost" href="/partenaires"><span>Devenir partenaire</span></a>
       </div>
     </div>
-    <figure class="hend__img"><img src="img/x-ensemble-2400.webp" srcset="img/x-ensemble-1200.webp 1200w, img/x-ensemble-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 45vw" alt="Trois jeunes femmes rient ensemble, bras dessus bras dessous" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 </main>
@@ -144,5 +150,8 @@
   </div>
   <p class="wrap foot__legal">© 2026 Calavi Innov Space · Abomey-Calavi · Photos : Unsplash</p>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="home.js" defer></script>
 </body>
 </html>
