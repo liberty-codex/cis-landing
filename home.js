@@ -5,6 +5,19 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+  /* Activités : une photo suit le curseur au survol des lignes */
+  const prev = document.getElementById('apreview');
+  if (prev && fine && desktop) {
+    const pimg = prev.querySelector('img');
+    let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
+    const loop = () => { px += (tx - px) * 0.18; py += (ty - py) * 0.18; prev.style.left = px + 'px'; prev.style.top = py + 'px'; raf = requestAnimationFrame(loop); };
+    $$('.arow').forEach((row) => {
+      row.addEventListener('mouseenter', (e) => { pimg.src = row.dataset.img; tx = px = e.clientX + 170; ty = py = e.clientY; prev.classList.add('is-on'); if (!raf) loop(); });
+      row.addEventListener('mousemove', (e) => { tx = e.clientX + 170; ty = e.clientY; });
+      row.addEventListener('mouseleave', () => { prev.classList.remove('is-on'); });
+    });
+  }
+
   /* Galerie horizontale sans GSAP (mobile) : rien à faire, le défilement natif suffit */
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -15,8 +28,7 @@
   tl.from('.stage__bg img', { scale: 1.18, duration: 2.2 }, 0)
     .from('.stage__title .ln > span', { yPercent: 110, duration: 1.3, stagger: 0.12 }, 0.2)
     .from('.stage__side > *', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 0.7)
-    .from('.stage .stage__status, .stage__cue', { opacity: 0, duration: 1 }, 0.9)
-    .from('.stage__float', { y: 80, opacity: 0, duration: 1.4, stagger: 0.15 }, 0.5);
+    .from('.stage .stage__status, .stage__cue', { opacity: 0, duration: 1 }, 0.9);
 
   /* Profondeur : les plans suivent légèrement le curseur */
   if (fine && desktop) {
@@ -31,8 +43,6 @@
   /* Au premier défilement, la scène recule et la photo glisse */
   gsap.to('#stageFrame', { scale: 0.94, borderRadius: 40, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.stage__bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.stage__float--a', { yPercent: -60, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.stage__float--b', { yPercent: -120, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* 2. Objectifs : les chiffres se comptent quand ils entrent */
   $$('.aim').forEach((row) => {
@@ -52,16 +62,9 @@
   gsap.fromTo('.marq', { xPercent: 0 }, { xPercent: -35, ease: 'none', scrollTrigger: { trigger: '.disc-sec', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.disc', { opacity: 0, scale: 0.92, duration: 1, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: '.discs', start: 'top 80%' } });
 
-  /* 5. Activités : défilement horizontal épinglé (ordinateur uniquement) */
-  if (desktop) {
-    const track = $('#hRow');
-    const dist = () => track.scrollWidth - innerWidth + 40;
-    gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.hgal', pin: '.hgal__pin', start: 'top top', end: () => '+=' + dist(), scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (st) => { $('#hBar').style.width = (st.progress * 100) + '%'; } }
-    });
-  }
+  /* 5. Activités : les lignes entrent une à une */
+  gsap.from('.arow', { opacity: 0, y: 30, duration: 0.9, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: '.acts-sec__list', start: 'top 80%' } });
+  gsap.from('.agroup__k', { opacity: 0, x: -20, duration: 0.8, stagger: 0.2, ease: 'expo.out', scrollTrigger: { trigger: '.acts-sec__list', start: 'top 80%' } });
 
   /* 6. Communauté : les liens se tracent, les nœuds se posent */
   $$('.nl').forEach((l, i) => {
