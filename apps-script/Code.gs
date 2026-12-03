@@ -86,6 +86,7 @@ function doPost(e) {
         v.dispo, v.heures, v.debut, v.presentiel,
         'Oui', STATUTS[0], false, '', ref].map(safe_);
       sh.appendRow(row);
+      sh.getRange(sh.getLastRow(), COL['Envoyer le mail']).insertCheckboxes();
       SpreadsheetApp.flush();
     } finally {
       lock.releaseLock();
@@ -229,7 +230,6 @@ function setup() {
   var rows = sh.getMaxRows() - 1;
   sh.getRange(2, 1, rows, HEADERS.length).clearDataValidations();
   sh.getRange(2, COL['Statut'], rows, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUTS, true).setAllowInvalid(false).build());
-  sh.getRange(2, COL['Envoyer le mail'], rows, 1).insertCheckboxes();
   sh.getRange(2, COL['Date'], rows, 1).setNumberFormat('dd/MM/yyyy HH:mm');
   sh.getRange(1, COL['Envoyer le mail'], 1, 2).setBackground('#FF6B1A').setFontColor('#121A2B');
   sh.autoResizeColumns(1, HEADERS.length);
