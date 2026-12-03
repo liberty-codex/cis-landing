@@ -11,76 +11,136 @@
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
+<link rel="preload" as="image" href="img/x-hero-1600.webp" imagesrcset="img/x-hero-1200.webp 1200w, img/x-hero-1600.webp 1600w, img/x-hero-2400.webp 2400w" imagesizes="100vw">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i></span>Calavi Innov Space</a>
-    <nav class="top__nav" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
-    <a class="btn btn--accent btn--sm top__cta" href="sengager.html#rejoindre">Rejoindre</a>
-    <details class="menu">
-      <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a></nav>
-    </details>
-  </div>
+<header class="hnav" id="hnav">
+  <a class="hnav__brand" href="index.html" aria-label="Calavi Innov Space, accueil"><span class="mark" aria-hidden="true"><i></i></span><span>Calavi Innov Space</span></a>
+  <nav class="hnav__pill" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Contact</a></nav>
+  <a class="hnav__cta" href="sengager.html#rejoindre">Rejoindre</a>
+  <details class="hnav__menu">
+    <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Contact</a><a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a></nav>
+  </details>
 </header>
 <main id="contenu">
 
-<section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__txt">
-      <p class="pill"><span></span>Abomey-Calavi · Appel à bénévoles le 4 décembre 2026</p>
-      <h1>Un espace pour apprendre en faisant, <em>ensemble.</em></h1>
-      <p class="lead lead--light">Calavi Innov Space est une initiative portée par des jeunes d'Abomey-Calavi, pour les jeunes de la commune. Quelle que soit votre filière, vous pourrez y accéder à des outils, participer à des ateliers et à des projets, rencontrer d'autres disciplines et donner forme à vos idées.</p>
-      <div class="btns">
-        <a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a>
-        <a class="btn btn--ghost" href="activites.html">Découvrir les activités</a>
+<section class="stage" aria-labelledby="t-hero">
+  <div class="stage__frame" id="stageFrame">
+    <div class="stage__bg" data-depth="0.4"><img src="img/x-hero-2400.webp" srcset="img/x-hero-1200.webp 1200w, img/x-hero-2400.webp 2400w" sizes="100vw" alt="Cinq jeunes assis sur des marches rouges, ordinateurs portables sur les genoux, l'un d'eux prend un selfie du groupe" fetchpriority="high" decoding="async"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="stage__status"><span></span>Abomey-Calavi · Appel à bénévoles le 4 décembre 2026</p>
+    <figure class="stage__float stage__float--a" data-depth="1.2" aria-hidden="true"><img src="img/x-electronique-1200.webp" srcset="img/x-electronique-700.webp 700w, img/x-electronique-1200.webp 1200w" sizes="200px" alt="" loading="lazy" decoding="async"></figure>
+        <div class="stage__bottom">
+      <h1 id="t-hero" class="stage__title"><span class="ln"><span>Un espace pour</span></span> <span class="ln"><span>apprendre en faisant,</span></span> <span class="ln"><span><em>ensemble.</em></span></span></h1>
+      <div class="stage__side">
+        <p>Calavi Innov Space est une initiative portée par des jeunes d'Abomey-Calavi, pour les jeunes de la commune. Quelle que soit votre filière, vous pourrez y accéder à des outils, participer à des ateliers et à des projets, rencontrer d'autres disciplines et donner forme à vos idées.</p>
+        <div class="stage__acts">
+          <a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a>
+          <a class="textlink" href="activites.html">Découvrir les activités</a>
+        </div>
+        <p class="stage__more">Vous voulez transmettre ou soutenir le projet&nbsp;? <a href="benevoles.html">Devenir bénévole ou mentor</a> · <a href="partenaires.html">Devenir partenaire</a></p>
       </div>
-      <p class="hero__links">Vous voulez transmettre ou soutenir le projet&nbsp;? <a href="benevoles.html">Devenir bénévole ou mentor</a> · <a href="partenaires.html">Devenir partenaire</a></p>
     </div>
-    <div class="hero__pics">
-      <figure class="hp hp--a"><img src="img/hero-2000.webp" srcset="img/hero-1200.webp 1200w, img/hero-2000.webp 2000w" sizes="(max-width: 860px) 70vw, 34vw" alt="Un jeune homme souriant tient un ordinateur portable, sur fond bleu" fetchpriority="high" decoding="async"></figure>
-      <figure class="hp hp--b"><img src="img/etudiante-1400.webp" srcset="img/etudiante-800.webp 800w, img/etudiante-1400.webp 1400w" sizes="(max-width: 860px) 40vw, 18vw" alt="Une jeune femme aux longues tresses rit, sur fond bleu" loading="lazy" decoding="async"></figure>
-      <figure class="hp hp--c"><img src="img/vr-1400.webp" srcset="img/vr-800.webp 800w, img/vr-1400.webp 1400w" sizes="(max-width: 860px) 40vw, 18vw" alt="Un jeune homme en tenue traditionnelle teste un casque de réalité virtuelle" loading="lazy" decoding="async"></figure>
-    </div>
+    <a class="stage__cue" href="#objectifs" aria-label="Descendre vers les objectifs"><span></span></a>
   </div>
 </section>
 
-<section class="goals" aria-labelledby="t-obj">
-  <div class="wrap">
-    <h2 id="t-obj" class="kicker kicker--blue">Nos premiers objectifs</h2>
-    <dl class="goals__row">
-      <div><dt>300</dt><dd>jeunes touchés par au moins une activité</dd></div>
-      <div><dt>24</dt><dd>activités pratiques organisées</dd></div>
-      <div><dt>8</dt><dd>projets collectifs menés jusqu'au prototype ou à la démonstration</dd></div>
-      <div><dt class="hot">40&nbsp;%</dt><dd>de jeunes femmes, au moins, parmi les membres actifs</dd></div>
+<section class="aims" id="objectifs" aria-labelledby="t-obj">
+  <div class="aims__in">
+    <div class="aims__head">
+      <h2 id="t-obj">Nos premiers objectifs</h2>
+      <p>Ce sont des objectifs de départ, pas des résultats. Ils seront ajustés selon les ressources réunies et les enseignements des premiers mois.</p>
+    </div>
+    <dl class="aims__list">
+      <div class="aim"><dt><span class="count" data-to="300">300</span></dt><dd>jeunes touchés par au moins une activité</dd></div>
+      <div class="aim"><dt><span class="count" data-to="24">24</span></dt><dd>activités pratiques organisées</dd></div>
+      <div class="aim"><dt><span class="count" data-to="8">8</span></dt><dd>projets collectifs menés jusqu'au prototype ou à la démonstration</dd></div>
+      <div class="aim aim--hot"><dt><span class="count" data-to="40">40</span>&nbsp;%</dt><dd>de jeunes femmes, au moins, parmi les membres actifs</dd></div>
     </dl>
-    <p class="note">Ce sont des objectifs de départ, pas des résultats. Ils seront ajustés selon les ressources réunies et les enseignements des premiers mois.</p>
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap">
-    <div class="sec__head"><p class="kicker kicker--ink">Notre approche</p><h2>Accéder, pratiquer, se relier.</h2></div>
-    <div class="trio">
-      <a class="trio__item" href="a-propos.html#approche"><img src="img/orienter-1400.webp" srcset="img/orienter-800.webp 800w, img/orienter-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 30vw" alt="Une jeune femme sourit derrière son ordinateur portable, entourée de plantes" loading="lazy" decoding="async"><h3>Accéder</h3><p>Des ressources réunies progressivement : connexion, ordinateurs, matériel, espaces et personnes ressources.</p><span class="more">En savoir plus</span></a>
-      <a class="trio__item" href="activites.html"><img src="img/vr-1400.webp" srcset="img/vr-800.webp 800w, img/vr-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 30vw" alt="Un jeune homme teste un casque de réalité virtuelle" loading="lazy" decoding="async"><h3>Pratiquer</h3><p>Ateliers, expériences, initiation au code ou à l'électronique, défis et projets d'équipe.</p><span class="more">Voir les activités</span></a>
-      <a class="trio__item" href="sengager.html"><img src="img/diplomes-2000.webp" srcset="img/diplomes-1200.webp 1200w, img/diplomes-2000.webp 2000w" sizes="(max-width: 860px) 100vw, 30vw" alt="Deux jeunes diplômés en toge lèvent leur toque, tout sourire" loading="lazy" decoding="async"><h3>Se relier</h3><p>Une communauté de filières différentes, des mentors, des professionnels et des opportunités.</p><span class="more">Rejoindre la communauté</span></a>
+<section class="appr" aria-labelledby="t-appr">
+  <div class="appr__in">
+    <div class="appr__head">
+      <h2 id="t-appr" class="kinetic">Accéder, pratiquer, se relier.</h2>
+      <p>Innover commence par la capacité à comprendre son environnement : observer, questionner, analyser, puis imaginer des réponses adaptées. Ces capacités se construisent en pratiquant, avec d'autres. Trois orientations guident tout ce que fait le centre, et elles avancent ensemble.</p>
+    </div>
+    <div class="bento"><a class="tile tile--access" href="a-propos.html#approche">
+  <div class="tile__img"><img src="img/orienter-1400.webp" srcset="img/orienter-800.webp 800w, img/orienter-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="Une jeune femme sourit derrière son ordinateur portable, entourée de plantes" loading="lazy" decoding="async"></div>
+  <div class="tile__body"><h3>Accéder</h3><p class="tile__short">Des ressources réunies progressivement : connexion, ordinateurs, matériel, espaces et personnes ressources.</p><p class="tile__long">Une connexion, des ordinateurs, du matériel d'électronique, des espaces de travail, de l'information et des personnes ressources. Ces ressources sont réunies progressivement : les premières activités se tiennent dans des salles prêtées par des partenaires, puis un local avec des plages d'accès libre prendra le relais.</p><span class="tile__more">En savoir plus</span></div>
+</a><a class="tile tile--practice" href="activites.html">
+  <div class="tile__img"><img src="img/x-electronique-1200.webp" srcset="img/x-electronique-700.webp 700w, img/x-electronique-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="Une jeune femme assemble un circuit électronique dans un atelier éclairé de rouge" loading="lazy" decoding="async"></div>
+  <div class="tile__body"><h3>Pratiquer</h3><p class="tile__short">Ateliers, expériences, initiation au code ou à l'électronique, défis et projets d'équipe.</p><p class="tile__long">Manipuler un outil, tester une idée, résoudre un problème, présenter ce qu'on a fait. Ateliers, expériences scientifiques, initiation au code ou à l'électronique, défis, projets d'équipe : on progresse en réalisant, à son niveau, et on apprend aussi de ses erreurs.</p><span class="tile__more">Voir les activités</span></div>
+</a><a class="tile tile--link" href="sengager.html">
+  <div class="tile__img"><img src="img/mentore-1200.webp" srcset="img/mentore-700.webp 700w, img/mentore-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" alt="Une jeune femme accompagne une plus jeune sur un ordinateur portable, en plein air" loading="lazy" decoding="async"></div>
+  <div class="tile__body"><h3>Se relier</h3><p class="tile__short">Une communauté de filières différentes, des mentors, des professionnels et des opportunités.</p><p class="tile__long">Un étudiant en informatique aide une étudiante en lettres à prendre en main un outil. Elle l'aide en retour à rédiger et à présenter son projet. Les membres apprennent les uns des autres, rencontrent des professionnels et des mentors, et découvrent des opportunités.</p><span class="tile__more">Rejoindre la communauté</span></div>
+</a></div>
+  </div>
+</section>
+
+<section class="disc-sec" aria-labelledby="t-disc">
+  <div class="disc-sec__marquee" aria-hidden="true"><div class="marq"><span>Informatique</span><i></i><span>Sciences</span><i></i><span>Ingénierie</span><i></i><span>Lettres</span><i></i><span>Arts</span><i></i><span>Médias</span><i></i><span>Économie</span><i></i><span>Environnement</span><i></i><span>Informatique</span><i></i><span>Sciences</span><i></i><span>Ingénierie</span><i></i><span>Lettres</span><i></i><span>Arts</span><i></i><span>Médias</span><i></i><span>Économie</span><i></i><span>Environnement</span><i></i></div></div>
+  <div class="disc-sec__in">
+    <div class="disc-sec__head">
+      <h2 id="t-disc">Toutes les filières ont leur place.</h2>
+      <p>CIS est ouvert aux jeunes d'Abomey-Calavi, quels que soient leur parcours et leur niveau d'expérience. Les problèmes réels sont rarement purement techniques : pour les comprendre et les résoudre, il faut souvent croiser plusieurs regards. Chacun peut apprendre ici, et chacun a quelque chose à apporter.</p>
+      <a class="textlink textlink--ink" href="a-propos.html#pour-qui">Les profils accueillis</a>
+    </div>
+    <ul class="discs" aria-label="Disciplines représentées"><li class="disc disc--d1"><figure><img src="img/hero-2000.webp" srcset="img/hero-1200.webp 1200w, img/hero-2000.webp 2000w" sizes="(max-width: 900px) 50vw, 25vw" alt="Un jeune homme souriant tient un ordinateur portable" loading="lazy" decoding="async"></figure><span>Informatique et numérique</span></li><li class="disc disc--d2"><figure><img src="img/x-sciences-1200.webp" srcset="img/x-sciences-700.webp 700w, img/x-sciences-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Une scientifique dépose un échantillon avec une pipette" loading="lazy" decoding="async"></figure><span>Sciences et mathématiques</span></li><li class="disc disc--d3"><figure><img src="img/x-electronique-1200.webp" srcset="img/x-electronique-700.webp 700w, img/x-electronique-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Une jeune femme soude un circuit électronique" loading="lazy" decoding="async"></figure><span>Ingénierie et technologies</span></li><li class="disc disc--d4"><figure><img src="img/etudiante-1400.webp" srcset="img/etudiante-800.webp 800w, img/etudiante-1400.webp 1400w" sizes="(max-width: 900px) 50vw, 25vw" alt="Une jeune femme aux longues tresses rit" loading="lazy" decoding="async"></figure><span>Lettres, langues et sciences humaines</span></li><li class="disc disc--d5"><figure><img src="img/x-arts-1200.webp" srcset="img/x-arts-700.webp 700w, img/x-arts-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Une jeune femme peint une large bande bleue sur un mur blanc" loading="lazy" decoding="async"></figure><span>Arts, design et création</span></li><li class="disc disc--d6"><figure><img src="img/x-medias-1200.webp" srcset="img/x-medias-700.webp 700w, img/x-medias-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Une jeune femme sourit devant un micro de studio" loading="lazy" decoding="async"></figure><span>Communication et médias</span></li><li class="disc disc--d7"><figure><img src="img/diplomee-1200.webp" srcset="img/diplomee-700.webp 700w, img/diplomee-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Une jeune femme en veste orange, bras croisés, l'air assuré" loading="lazy" decoding="async"></figure><span>Gestion, économie et entrepreneuriat</span></li><li class="disc disc--d8"><figure><img src="img/x-agri-1200.webp" srcset="img/x-agri-700.webp 700w, img/x-agri-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="Un jeune homme au chapeau de cuir dans un champ de cannes" loading="lazy" decoding="async"></figure><span>Agriculture, environnement et climat</span></li><li class="disc disc--more"><span>Et bien d'autres</span></li></ul>
+  </div>
+</section>
+
+<section class="hgal" id="activites" aria-labelledby="t-act">
+  <div class="hgal__pin">
+   <div class="hgal__row" id="hRow">
+    <div class="hgal__intro">
+      <p class="stage__status stage__status--static"><span></span>Activités prévues, en cours de lancement</p>
+      <h2 id="t-act">Ce que l'on fera concrètement à CIS.</h2>
+      <p>Les activités démarrent progressivement, d'abord dans des salles partenaires. Voici les formats prévus. Le programme sera annoncé aux membres au fur et à mesure, en tenant compte des niveaux : initiations, démonstrations, séances guidées ou projets en équipe.</p>
+      <p class="hgal__note">Photos d'illustration</p>
+    </div>
+    <ul class="hgal__track" id="hTrack"><li class="hcard hcard--fam"><p class="hcard__n">4 formats</p><h3>Découvrir et apprendre</h3></li><li class="hcard hcard--tall"><figure><img src="img/campus-1600.webp" srcset="img/campus-900.webp 900w, img/campus-1600.webp 1600w" sizes="(max-width: 900px) 80vw, 34vw" alt="Une jeune femme sourit, bras croisés, sur un campus universitaire" loading="lazy" decoding="async"></figure><div><h4>Talks et rencontres</h4><p>Des professionnels, chercheurs, créateurs et entrepreneurs racontent leur métier et répondent aux questions.</p></div></li><li class="hcard hcard--wide"><figure><img src="img/orienter-1400.webp" srcset="img/orienter-800.webp 800w, img/orienter-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 34vw" alt="Une jeune femme travaille sur son ordinateur portable, entourée de plantes" loading="lazy" decoding="async"></figure><div><h4>Ateliers de découverte</h4><p>Outils numériques, recherche d'information, démarche scientifique : une séance pour se lancer.</p></div></li><li class="hcard hcard--sq"><figure><img src="img/x-medias-1200.webp" srcset="img/x-medias-700.webp 700w, img/x-medias-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 34vw" alt="Une jeune femme sourit devant un micro de studio" loading="lazy" decoding="async"></figure><div><h4>Écriture et prise de parole</h4><p>Rédiger, présenter, défendre son travail devant un public.</p></div></li><li class="hcard hcard--tall"><figure><img src="img/mentore-1200.webp" srcset="img/mentore-700.webp 700w, img/mentore-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 34vw" alt="Une jeune femme accompagne une plus jeune sur un ordinateur portable" loading="lazy" decoding="async"></figure><div><h4>Mentorat et partage d'expérience</h4><p>Des échanges avec des personnes qui sont passées par là.</p></div></li><li class="hcard hcard--fam"><p class="hcard__n">4 formats</p><h3>Fabriquer et expérimenter</h3></li><li class="hcard hcard--wide"><figure><img src="img/x-electronique-1200.webp" srcset="img/x-electronique-700.webp 700w, img/x-electronique-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 34vw" alt="Une jeune femme soude un circuit électronique" loading="lazy" decoding="async"></figure><div><h4>Code, électronique et robotique</h4><p>Des initiations guidées, puis de petites réalisations en équipe.</p></div></li><li class="hcard hcard--tall"><figure><img src="img/vr-1400.webp" srcset="img/vr-800.webp 800w, img/vr-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 34vw" alt="Un jeune homme teste un casque de réalité virtuelle" loading="lazy" decoding="async"></figure><div><h4>Fabrication et prototypage</h4><p>Concevoir, assembler, imprimer en 3D, à mesure que l'équipement est réuni.</p></div></li><li class="hcard hcard--wide"><figure><img src="img/x-hero-2400.webp" srcset="img/x-hero-1200.webp 1200w, img/x-hero-2400.webp 2400w" sizes="(max-width: 900px) 80vw, 34vw" alt="Des jeunes avec leurs ordinateurs portables, assis ensemble sur des marches" loading="lazy" decoding="async"></figure><div><h4>Projets interdisciplinaires</h4><p>Des équipes de filières différentes autour d'un problème concret, jusqu'au prototype ou à la démonstration.</p></div></li><li class="hcard hcard--sq"><figure><img src="img/celebre-1200.webp" srcset="img/celebre-700.webp 700w, img/celebre-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 34vw" alt="Un jeune homme lève le poing de joie, ordinateur portable en main" loading="lazy" decoding="async"></figure><div><h4>Défis et hackathons</h4><p>Des temps forts pour résoudre un problème en équipe, dans un délai court.</p></div></li><li class="hcard hcard--fam"><p class="hcard__n">2 formats</p><h3>Vivre la communauté</h3></li><li class="hcard hcard--tall"><figure><img src="img/x-photo-1200.webp" srcset="img/x-photo-700.webp 700w, img/x-photo-1200.webp 1200w" sizes="(max-width: 900px) 80vw, 34vw" alt="Un jeune homme photographie face à l'objectif" loading="lazy" decoding="async"></figure><div><h4>Clubs thématiques</h4><p>Créés et animés par les membres, autour d'un domaine ou d'une passion.</p></div></li><li class="hcard hcard--wide"><figure><img src="img/x-ensemble-2400.webp" srcset="img/x-ensemble-1200.webp 1200w, img/x-ensemble-2400.webp 2400w" sizes="(max-width: 900px) 80vw, 34vw" alt="Trois jeunes femmes rient ensemble" loading="lazy" decoding="async"></figure><div><h4>Rencontres communautaires</h4><p>Une par trimestre, avec la présentation des réalisations des membres.</p></div></li><li class="hcard hcard--end"><p>Le programme sera annoncé aux membres au fur et à mesure.</p><a class="pillbtn" href="activites.html"><span>Découvrir les activités</span><i aria-hidden="true"></i></a></li></ul>
+   </div>
+    <div class="hgal__bar" aria-hidden="true"><i id="hBar"></i></div>
+  </div>
+</section>
+
+<section class="comm" aria-labelledby="t-comm">
+  <div class="comm__in">
+    <div class="comm__txt">
+      <h2 id="t-comm">Une communauté qui se construit avec ses membres.</h2>
+      <p>Les membres de CIS apprennent, proposent et transmettent. Celui qui découvre un outil aujourd'hui peut animer l'atelier dans quelques mois. Vous pouvez participer aux activités, proposer ou animer un atelier, créer ou rejoindre un club, partager une compétence, accompagner un groupe, aider à l'organisation ou prêter du matériel.</p>
+      <div class="comm__panel" id="nodeInfo" aria-live="polite"><div class="ninfo" data-info="membres"><h3>Membres</h3><p>Celui qui découvre un outil aujourd'hui peut animer l'atelier dans quelques mois.</p><a class="textlink textlink--ink" href="sengager.html#rejoindre">Rejoindre la communauté</a></div><div class="ninfo" data-info="benevoles" hidden><h3>Bénévoles</h3><p>Un talk, une séance de mentorat, un coup de main régulier dans un pôle (communication, graphisme, vidéo, partenariats, mobilisation des ressources, animation).</p><a class="textlink textlink--ink" href="benevoles.html">Devenir bénévole ou mentor</a></div><div class="ninfo" data-info="mentors" hidden><h3>Mentors</h3><p>Des échanges avec des personnes qui sont passées par là.</p><a class="textlink textlink--ink" href="benevoles.html">Devenir bénévole ou mentor</a></div><div class="ninfo" data-info="clubs" hidden><h3>Clubs thématiques</h3><p>Créés et animés par les membres, autour d'un domaine ou d'une passion.</p><a class="textlink textlink--ink" href="activites.html">Voir les activités</a></div><div class="ninfo" data-info="partenaires" hidden><h3>Partenaires</h3><p>Une salle prêtée pour un samedi, un ordinateur, du temps de mentor, tout compte.</p><a class="textlink textlink--ink" href="partenaires.html">Devenir partenaire</a></div></div>
+    </div>
+    <div class="net" id="net">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="nl nl--core" data-a="membres" x1="50" y1="52" x2="22" y2="30"/><line class="nl nl--core" data-a="benevoles" x1="50" y1="52" x2="78" y2="24"/><line class="nl nl--core" data-a="mentors" x1="50" y1="52" x2="84" y2="70"/><line class="nl nl--core" data-a="clubs" x1="50" y1="52" x2="16" y2="76"/><line class="nl nl--core" data-a="partenaires" x1="50" y1="52" x2="50" y2="92"/><line class="nl" data-a="membres" data-b="clubs" x1="22" y1="30" x2="16" y2="76"/><line class="nl" data-a="membres" data-b="mentors" x1="22" y1="30" x2="84" y2="70"/><line class="nl" data-a="membres" data-b="benevoles" x1="22" y1="30" x2="78" y2="24"/><line class="nl" data-a="benevoles" data-b="partenaires" x1="78" y1="24" x2="50" y2="92"/><line class="nl" data-a="mentors" data-b="clubs" x1="84" y1="70" x2="16" y2="76"/><line class="nl" data-a="clubs" data-b="partenaires" x1="16" y1="76" x2="50" y2="92"/></svg>
+      <span class="net__core" aria-hidden="true"><span class="mark mark--xl"><i></i></span></span>
+      <button type="button" class="node is-on" data-node="membres" style="left:22%;top:30%" aria-pressed="true" aria-controls="nodeInfo">Membres</button><button type="button" class="node" data-node="benevoles" style="left:78%;top:24%" aria-pressed="false" aria-controls="nodeInfo">Bénévoles</button><button type="button" class="node" data-node="mentors" style="left:84%;top:70%" aria-pressed="false" aria-controls="nodeInfo">Mentors</button><button type="button" class="node" data-node="clubs" style="left:16%;top:76%" aria-pressed="false" aria-controls="nodeInfo">Clubs thématiques</button><button type="button" class="node" data-node="partenaires" style="left:50%;top:92%" aria-pressed="false" aria-controls="nodeInfo">Partenaires</button>
     </div>
   </div>
 </section>
 
-<section class="sec sec--sand">
-  <div class="wrap split">
-    <div><p class="kicker kicker--ink">À qui s'adresse CIS</p><h2>Toutes les filières ont leur place.</h2><p class="lead">CIS est ouvert aux jeunes d'Abomey-Calavi, quels que soient leur parcours et leur niveau d'expérience. Les problèmes réels sont rarement purement techniques : pour les comprendre et les résoudre, il faut souvent croiser plusieurs regards. Chacun peut apprendre ici, et chacun a quelque chose à apporter.</p><a class="link" href="a-propos.html#pour-qui">Les profils accueillis</a></div>
-    <ul class="chips" aria-label="Disciplines représentées"><li>Informatique et numérique</li><li>Sciences et mathématiques</li><li>Ingénierie et technologies</li><li>Lettres, langues et sciences humaines</li><li>Arts, design et création</li><li>Communication et médias</li><li>Gestion, économie et entrepreneuriat</li><li>Agriculture, environnement et climat</li><li>Et bien d'autres</li></ul>
+<section class="finale" aria-labelledby="t-fin">
+  <div class="finale__frame" id="finFrame">
+    <img class="finale__img" src="img/x-ensemble-2400.webp" srcset="img/x-ensemble-1200.webp 1200w, img/x-ensemble-2400.webp 2400w" sizes="100vw" alt="Trois jeunes femmes rient ensemble, bras dessus bras dessous" loading="lazy" decoding="async">
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="finale__giant" aria-hidden="true">ensemble.</p>
+    <div class="finale__body">
+      <h2 id="t-fin">Construisons-le <em>ensemble.</em></h2>
+      <p>Calavi Innov Space se construit avec et pour les jeunes d'Abomey-Calavi. Vous voulez apprendre, explorer, expérimenter&nbsp;? Rejoignez la communauté. Vous avez des compétences à partager&nbsp;? Devenez bénévole ou mentor. Votre organisation veut contribuer&nbsp;? Parlons-en.</p>
+      <div class="finale__acts">
+        <a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a>
+        <a class="pillbtn pillbtn--ghost" href="benevoles.html"><span>Devenir bénévole ou mentor</span></a>
+        <a class="pillbtn pillbtn--ghost" href="partenaires.html"><span>Devenir partenaire</span></a>
+      </div>
+    </div>
   </div>
-</section>
-<section class="band">
-  <div class="wrap band__in"><div><h2>Construisons-le <em>ensemble.</em></h2><p>Calavi Innov Space se construit avec et pour les jeunes d'Abomey-Calavi. Vous voulez apprendre, explorer, expérimenter&nbsp;? Rejoignez la communauté. Vous avez des compétences à partager&nbsp;? Devenez bénévole ou mentor. Votre organisation veut contribuer&nbsp;? Parlons-en.</p></div><div class="btns"><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a><a class="btn btn--line" href="benevoles.html">Devenir bénévole ou mentor</a><a class="btn btn--line" href="partenaires.html">Devenir partenaire</a></div></div>
 </section>
 </main>
 <footer class="foot">
@@ -92,5 +152,8 @@
   </div>
   <p class="wrap foot__legal">© 2026 Calavi Innov Space · Abomey-Calavi · Photos : Unsplash</p>
 </footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="home.js" defer></script>
 </body>
 </html>

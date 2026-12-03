@@ -229,3 +229,6 @@ a.trio__item:hover .more{text-decoration:underline}
 .fam__list h3{font-size:clamp(20px,1.8vw,24px)}
 .fam__list p{font-size:16px;color:var(--ink-2)}
 @media (max-width:860px){.fam__in{grid-template-columns:1fr}.fam--rev .fam__pic{order:0}.fam__pic{position:relative;top:0;aspect-ratio:16/10}.fam__list li{grid-template-columns:1fr}}
+
+.foot a{overflow-wrap:anywhere}
+@media (max-width:520px){.foot__grid{grid-template-columns:1fr!important}}
