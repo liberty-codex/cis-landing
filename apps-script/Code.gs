@@ -244,6 +244,36 @@ function setup() {
   }
 }
 
+/** Remet en ordre les lignes reçues avec l'ancien format et retire les lignes de test. */
+function reparer() {
+  var sh = sheet_();
+  var max = sh.getMaxRows();
+  var vals = sh.getRange(2, 1, max - 1, HEADERS.length).getValues();
+  var keep = [];
+  vals.forEach(function (r) {
+    if (!r[0]) return;
+    if (String(r[3]).indexOf('@') > 0 && String(r[4]).indexOf('@') < 0) {
+      var full = String(r[2]).trim(), sp = full.indexOf(' ');
+      var prenom = sp > 0 ? full.slice(0, sp) : full, nom = sp > 0 ? full.slice(sp + 1) : '';
+      keep.push([r[0], r[1], prenom, nom, r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[12], r[11], r[17], r[13], r[14], r[16], r[15], r[18], r[19] || STATUTS[0], false, '', r[20]]);
+    } else if (/^test-/i.test(String(r[4])) || String(r[2]) === 'TEST') {
+      return;
+    } else {
+      keep.push(r);
+    }
+  });
+  sh.getRange(2, 1, max - 1, sh.getMaxColumns()).clearContent().removeCheckboxes();
+  if (keep.length) {
+    sh.getRange(2, 1, keep.length, HEADERS.length).setValues(keep);
+    sh.getRange(2, COL['Envoyer le mail'], keep.length, 1).insertCheckboxes();
+    keep.forEach(function (r, i) { sh.getRange(2 + i, COL['Envoyer le mail']).setValue(r[COL['Envoyer le mail'] - 1] === true); });
+  }
+  var n = 0; keep.forEach(function (r) { var k = Number(String(r[0]).slice(-4)); if (k > n) n = k; });
+  PropertiesService.getScriptProperties().setProperty('COUNTER', String(n));
+  sh.getRange(2, COL['Date'], max - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  console.log(keep.length + ' ligne(s) gardée(s), compteur à ' + n);
+}
+
 /** Installe le déclencheur qui envoie le mail quand on coche la case. À lancer une fois. */
 function installerDeclencheur() {
   ScriptApp.getProjectTriggers().forEach(function (tr) {
