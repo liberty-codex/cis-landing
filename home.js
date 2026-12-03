@@ -5,30 +5,6 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* Navigation : se retire quand on descend, revient quand on remonte */
-  const nav = $('#hnav');
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    nav.classList.toggle('is-hidden', y > lastY && y > 400 && !$('.hnav__menu[open]'));
-    lastY = y;
-  }, { passive: true });
-  $$('.hnav__menu nav a').forEach((a) => a.addEventListener('click', () => $('.hnav__menu').removeAttribute('open')));
-
-  /* Réseau de la communauté : chaque nœud révèle son rôle et ses liens */
-  const nodes = $$('.node');
-  const lines = $$('.nl');
-  function pickNode(key) {
-    nodes.forEach((n) => { const on = n.dataset.node === key; n.classList.toggle('is-on', on); n.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    $$('.ninfo').forEach((i) => { i.hidden = i.dataset.info !== key; });
-    lines.forEach((l) => l.classList.toggle('is-on', l.dataset.a === key || l.dataset.b === key));
-  }
-  nodes.forEach((n) => {
-    n.addEventListener('click', () => pickNode(n.dataset.node));
-    if (fine) n.addEventListener('mouseenter', () => pickNode(n.dataset.node));
-  });
-  pickNode('membres');
-
   /* Galerie horizontale sans GSAP (mobile) : rien à faire, le défilement natif suffit */
   if (reduce || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);

@@ -14,33 +14,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="benevoles.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
-<body>
+<body class="site">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i></span>Calavi Innov Space</a>
-    <nav class="top__nav" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
-    <a class="btn btn--accent btn--sm top__cta" href="sengager.html#rejoindre">Rejoindre</a>
-    <details class="menu">
-      <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a></nav>
-    </details>
-  </div>
+<header class="hnav" id="hnav">
+  <a class="hnav__brand" href="index.html" aria-label="Calavi Innov Space, accueil"><span class="mark" aria-hidden="true"><i></i></span><span>Calavi Innov Space</span></a>
+  <nav class="hnav__pill" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
+  <a class="hnav__cta" href="sengager.html#rejoindre">Rejoindre</a>
+  <details class="hnav__menu">
+    <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a><a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a></nav>
+  </details>
 </header>
 <main id="contenu">
 
-<section class="bhero">
-  <div class="bhero__bg"><img src="img/mentore-1200.webp" srcset="img/mentore-700.webp 700w, img/mentore-1200.webp 1200w" sizes="100vw" alt="Deux jeunes femmes travaillent ensemble sur un ordinateur portable, en plein air" fetchpriority="high" decoding="async"></div>
-  <div class="wrap bhero__in">
-    <p class="badge">Appel à volontaires · Abomey-Calavi</p>
-    <h1>Et si ton talent faisait bouger toute une communauté&nbsp;?</h1>
-    <p class="lead lead--light">Calavi Innov Space cherche ses premiers bénévoles. Graphistes, community managers, vidéastes, motion designers, chargés de partenariats : rejoins l'équipe qui construit, avec les jeunes d'Abomey-Calavi, un espace pour apprendre, pratiquer et créer ensemble.</p>
-    <div class="btns"><a class="btn btn--accent" href="#candidature">Rejoindre l'équipe</a><a class="btn btn--ghost" href="#roles">Voir les rôles</a></div>
-    <p class="bhero__period">Candidatures du <strong>4 au 14 décembre 2026</strong></p>
+<section class="phero">
+  <div class="phero__frame">
+    <div class="phero__bg"><img src="img/x-medias-1200.webp" srcset="img/x-medias-700.webp 700w, img/x-medias-1200.webp 1200w" sizes="100vw" alt="Une jeune femme sourit devant un micro de studio" fetchpriority="high" decoding="async"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="stage__status"><span></span>Appel à volontaires · Abomey-Calavi</p>
+    <div class="phero__bottom"><h1>Et si ton talent faisait bouger toute une <em>communauté</em>&nbsp;?</h1><div class="phero__side"><p>Calavi Innov Space cherche ses premiers bénévoles. Graphistes, community managers, vidéastes, motion designers, chargés de partenariats : rejoins l'équipe qui construit, avec les jeunes d'Abomey-Calavi, un espace pour apprendre, pratiquer et créer ensemble.</p><div class="phero__acts"><a class="pillbtn" href="#candidature"><span>Rejoindre l'équipe</span><i aria-hidden="true"></i></a><a class="textlink" href="#roles">Voir les rôles</a></div><p>Candidatures du <strong>4 au 14 décembre 2026</strong></p></div></div>
+    <a class="phero__cue" href="#suite" aria-label="Descendre vers la suite de la page"><span></span></a>
   </div>
-  <a class="scrollcue" href="#roles" aria-label="Descendre vers les rôles proposés"><span></span></a>
 </section>
+<span id="suite"></span>
+
 
 <section class="sec" id="roles">
   <div class="wrap">

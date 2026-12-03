@@ -13,24 +13,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
-<body>
+<body class="site">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i></span>Calavi Innov Space</a>
-    <nav class="top__nav" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html" aria-current="page">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
-    <a class="btn btn--accent btn--sm top__cta" href="sengager.html#rejoindre">Rejoindre</a>
-    <details class="menu">
-      <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html" aria-current="page">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a></nav>
-    </details>
-  </div>
+<header class="hnav" id="hnav">
+  <a class="hnav__brand" href="index.html" aria-label="Calavi Innov Space, accueil"><span class="mark" aria-hidden="true"><i></i></span><span>Calavi Innov Space</span></a>
+  <nav class="hnav__pill" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html" aria-current="page">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
+  <a class="hnav__cta" href="sengager.html#rejoindre">Rejoindre</a>
+  <details class="hnav__menu">
+    <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html" aria-current="page">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html">Questions et contact</a><a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a></nav>
+  </details>
 </header>
 <main id="contenu">
-<section class="phead">
-  <div class="wrap"><p class="kicker">Les activités</p><h1>Ce que l'on fera concrètement à CIS.</h1><p class="lead">Les activités démarrent progressivement, d'abord dans des salles partenaires. Voici les formats prévus. Le programme sera annoncé aux membres au fur et à mesure, en tenant compte des niveaux : initiations, démonstrations, séances guidées ou projets en équipe.</p></div>
+<section class="phero">
+  <div class="phero__frame">
+    <div class="phero__bg"><img src="img/x-electronique-1200.webp" srcset="img/x-electronique-700.webp 700w, img/x-electronique-1200.webp 1200w" sizes="100vw" alt="Une jeune femme assemble un circuit électronique dans un atelier éclairé de rouge" fetchpriority="high" decoding="async"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="stage__status"><span></span>Les activités</p>
+    <div class="phero__bottom"><h1>Ce que l'on fera concrètement à CIS.</h1><div class="phero__side"><p>Les activités démarrent progressivement, d'abord dans des salles partenaires. Voici les formats prévus. Le programme sera annoncé aux membres au fur et à mesure, en tenant compte des niveaux : initiations, démonstrations, séances guidées ou projets en équipe.</p></div></div>
+    <a class="phero__cue" href="#suite" aria-label="Descendre vers la suite de la page"><span></span></a>
+  </div>
 </section>
+<span id="suite"></span>
 
 <section class="sec sec--tight fam-intro">
   <div class="wrap"><p class="status"><span></span>Activités prévues, en cours de lancement</p></div>
@@ -53,8 +60,12 @@
     </div>
   </div>
 </section>
-<section class="band">
-  <div class="wrap band__in"><div><h2>Envie de participer&nbsp;?</h2><p>Inscrivez-vous à la communauté pour recevoir l'annonce des premières activités.</p></div><div class="btns"><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a></div></div>
+<section class="ending">
+  <div class="ending__frame">
+    <img src="img/x-hero-2400.webp" srcset="img/x-hero-1200.webp 1200w, img/x-hero-2400.webp 2400w" sizes="100vw" alt="Des jeunes avec leurs ordinateurs portables, assis ensemble sur des marches" loading="lazy" decoding="async">
+    <div class="stage__shade" aria-hidden="true"></div>
+    <div class="ending__body"><h2>Envie de participer&nbsp;?</h2><div><p>Inscrivez-vous à la communauté pour recevoir l'annonce des premières activités.</p><div class="ending__acts"><a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a></div></div></div>
+  </div>
 </section>
 </main>
 <footer class="foot">

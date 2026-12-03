@@ -13,24 +13,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
-<body>
+<body class="site">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i></span>Calavi Innov Space</a>
-    <nav class="top__nav" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html" aria-current="page">Questions et contact</a></nav>
-    <a class="btn btn--accent btn--sm top__cta" href="sengager.html#rejoindre">Rejoindre</a>
-    <details class="menu">
-      <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html" aria-current="page">Questions et contact</a><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a></nav>
-    </details>
-  </div>
+<header class="hnav" id="hnav">
+  <a class="hnav__brand" href="index.html" aria-label="Calavi Innov Space, accueil"><span class="mark" aria-hidden="true"><i></i></span><span>Calavi Innov Space</span></a>
+  <nav class="hnav__pill" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html" aria-current="page">Questions et contact</a></nav>
+  <a class="hnav__cta" href="sengager.html#rejoindre">Rejoindre</a>
+  <details class="hnav__menu">
+    <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html">Partenaires</a><a href="contact.html" aria-current="page">Questions et contact</a><a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a></nav>
+  </details>
 </header>
 <main id="contenu">
-<section class="phead">
-  <div class="wrap"><p class="kicker">Questions fréquentes</p><h1>Vos questions, nos réponses.</h1><p class="lead">Si une réponse vous manque, écrivez-nous à <a href='mailto:calavi.innovspace@gmail.com'>calavi.innovspace@gmail.com</a>.</p></div>
+<section class="phero">
+  <div class="phero__frame">
+    <div class="phero__bg"><img src="img/rire-1400.webp" srcset="img/rire-800.webp 800w, img/rire-1400.webp 1400w" sizes="100vw" alt="Une jeune femme rit aux éclats, sur fond orange" fetchpriority="high" decoding="async"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="stage__status"><span></span>Questions fréquentes</p>
+    <div class="phero__bottom"><h1>Vos questions, nos réponses.</h1><div class="phero__side"><p>Si une réponse vous manque, écrivez-nous à <a href='mailto:calavi.innovspace@gmail.com'>calavi.innovspace@gmail.com</a>.</p></div></div>
+    <a class="phero__cue" href="#suite" aria-label="Descendre vers la suite de la page"><span></span></a>
+  </div>
 </section>
+<span id="suite"></span>
 
 <section class="sec sec--tight">
   <div class="wrap split split--top">

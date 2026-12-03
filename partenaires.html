@@ -13,24 +13,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Manrope:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
 </head>
-<body>
+<body class="site">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="top">
-  <div class="wrap top__in">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i></span>Calavi Innov Space</a>
-    <nav class="top__nav" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html" aria-current="page">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
-    <a class="btn btn--accent btn--sm top__cta" href="sengager.html#rejoindre">Rejoindre</a>
-    <details class="menu">
-      <summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html" aria-current="page">Partenaires</a><a href="contact.html">Questions et contact</a><a class="btn btn--accent" href="sengager.html#rejoindre">Rejoindre la communauté</a></nav>
-    </details>
-  </div>
+<header class="hnav" id="hnav">
+  <a class="hnav__brand" href="index.html" aria-label="Calavi Innov Space, accueil"><span class="mark" aria-hidden="true"><i></i></span><span>Calavi Innov Space</span></a>
+  <nav class="hnav__pill" aria-label="Navigation principale"><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html" aria-current="page">Partenaires</a><a href="contact.html">Questions et contact</a></nav>
+  <a class="hnav__cta" href="sengager.html#rejoindre">Rejoindre</a>
+  <details class="hnav__menu">
+    <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+    <nav aria-label="Navigation mobile"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="activites.html">Activités</a><a href="sengager.html">S'engager</a><a href="partenaires.html" aria-current="page">Partenaires</a><a href="contact.html">Questions et contact</a><a class="pillbtn" href="sengager.html#rejoindre"><span>Rejoindre la communauté</span><i aria-hidden="true"></i></a></nav>
+  </details>
 </header>
 <main id="contenu">
-<section class="phead">
-  <div class="wrap"><p class="kicker">Partenaires</p><h1>Un centre qui se construit pas à pas, avec ses partenaires.</h1><p class="lead">Établissements d'enseignement, entreprises, associations, institutions, partenaires techniques et financiers : chaque contribution élargit l'accès des jeunes aux ressources et aux opportunités. Une salle prêtée pour un samedi, un ordinateur, du temps de mentor, tout compte. Chaque apport est documenté et présenté dans les rapports du centre.</p></div>
+<section class="phero">
+  <div class="phero__frame">
+    <div class="phero__bg"><img src="img/diplomes-2000.webp" srcset="img/diplomes-1200.webp 1200w, img/diplomes-2000.webp 2000w" sizes="100vw" alt="Deux jeunes diplômés en toge lèvent leur toque, tout sourire" fetchpriority="high" decoding="async"></div>
+    <div class="stage__shade" aria-hidden="true"></div>
+    <p class="stage__status"><span></span>Partenaires</p>
+    <div class="phero__bottom"><h1>Un centre qui se construit pas à pas, avec ses partenaires.</h1><div class="phero__side"><p>Établissements d'enseignement, entreprises, associations, institutions, partenaires techniques et financiers : chaque contribution élargit l'accès des jeunes aux ressources et aux opportunités. Une salle prêtée pour un samedi, un ordinateur, du temps de mentor, tout compte. Chaque apport est documenté et présenté dans les rapports du centre.</p></div></div>
+    <a class="phero__cue" href="#suite" aria-label="Descendre vers la suite de la page"><span></span></a>
+  </div>
 </section>
+<span id="suite"></span>
 
 <section class="sec">
   <div class="wrap">
