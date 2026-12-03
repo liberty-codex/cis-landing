@@ -227,3 +227,9 @@
 .ico-btn:hover{transform:translateY(-2px);background:var(--ink);color:var(--cream)}
 .ico-btn--wa{background:#1FA855;color:#fff;box-shadow:none}.ico-btn--wa:hover{background:#178a45;color:#fff}
 .infos .ico-link{color:var(--accent-t)}
+.ico-btn--foot{width:46px;height:46px;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(244,241,234,.35)}
+.ico-btn--foot .ico{width:20px;height:20px}
+.ico-btn--foot:hover{background:var(--accent);color:var(--ink);box-shadow:none}
+.ico-btn.is-soon{opacity:.35;cursor:default}
+.ico-btn.is-soon:hover{transform:none;background:none;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(244,241,234,.35)}
+.foot .ico-btns{margin-top:4px}
