@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calavi Innov Space · Un lieu pour mettre ses idées à l'épreuve</title>
-<meta name="description" content="Calavi Innov Space est un centre communautaire gratuit à Abomey-Calavi, ouvert aux étudiants et aux jeunes diplômés qui veulent avancer sur un projet avec un mentor.">
+<title>Calavi Innov Space · Apprendre en faisant, ensemble</title>
+<meta name="description" content="Calavi Innov Space est une initiative portée par des jeunes d'Abomey-Calavi : un espace communautaire pour accéder à des ressources, pratiquer, expérimenter et transformer ses idées en réalisations, quelle que soit sa filière.">
 <meta property="og:title" content="Calavi Innov Space">
-<meta property="og:description" content="Un lieu gratuit à Abomey-Calavi pour mettre ses idées à l'épreuve, avec un mentor.">
+<meta property="og:description" content="Un espace communautaire à Abomey-Calavi pour accéder, pratiquer et se relier. Ouvert aux jeunes de toutes les filières.">
 <meta property="og:image" content="hero.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,11 +17,34 @@ a{color:#C24A06}a:hover{color:#A63D00}
 .wrap{max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px;box-sizing:border-box}
 .eb{font-family:'Manrope',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
 .h2{margin:0;font-family:'Outfit',Arial,sans-serif;font-size:52px;font-weight:700;line-height:1.02;letter-spacing:-1.6px}
-.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.4px;box-sizing:border-box;padding:20px}
+.h3{margin:0;font-family:'Outfit',Arial,sans-serif;font-size:22px;font-weight:600;line-height:1.2}
+.lead{margin:0;font-size:17px;line-height:1.7;color:#3E4757;max-width:640px}
+.muted{color:#5A6474}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:16px 26px;border-radius:12px;font-weight:700;font-size:16px}
+.btn-o{background:#FF6B1A;color:#1A2233}.btn-o:hover{background:#FF7F38;color:#1A2233}
+.btn-b{border:2px solid #1B3FC4;color:#1B3FC4;padding:14px 24px}.btn-b:hover{color:#1B3FC4;background:#EEF2FD}
+.btn-ink{background:#1A2233;color:#F4F1EA}.btn-ink:hover{color:#F4F1EA;background:#000814}
+.btn-line{border:2px solid #4A6BDB;color:#F4F1EA;padding:14px 24px}.btn-line:hover{color:#F4F1EA;border-color:#F4F1EA}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.chips li{background:#FFFFFF;border:1px solid #E2DCD0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:#1A2233}
+.rule-list{list-style:none;margin:0;padding:0}
+.rule-list li{padding:22px 0;border-top:1px solid #E2DCD0;display:flex;flex-direction:column;gap:6px}
+.rule-list li:last-child{border-bottom:1px solid #E2DCD0}
+.rule-list p{margin:0;font-size:15px;line-height:1.65;color:#5A6474}
+.src{font-size:12px;color:#5A6474;margin:0}
+.faq details{border-top:1px solid #E2DCD0}
+.faq details:last-child{border-bottom:1px solid #E2DCD0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:'Outfit',Arial,sans-serif;font-weight:600;font-size:19px;color:#1A2233}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid #1A2233;border-bottom:2px solid #1A2233;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{margin:0;padding:0 0 22px;font-size:15px;line-height:1.7;color:#5A6474;max-width:62ch}
+:focus-visible{outline:3px solid #FF6B1A;outline-offset:3px}
 @media (max-width:720px){.h2{font-size:36px;letter-spacing:-1px}.wrap{padding-left:22px;padding-right:22px}}
 </style>
 <style>html{scroll-behavior:smooth} *{box-sizing:border-box} img{max-width:100%}
-@media (max-width:720px){h1{font-size:44px!important;letter-spacing:-1.2px!important}#top>div>div:last-child{height:420px!important}#rejoindre h2{font-size:46px!important}#volontaires .wrap>div>div{padding:36px 24px!important}header nav a:not(:last-child){display:none}}</style>
+@media (max-width:720px){h1{font-size:44px!important;letter-spacing:-1.2px!important}#top>div>div:last-child{height:420px!important}#rejoindre h2{font-size:46px!important}#contribuer .wrap>div>div{padding:36px 24px!important}header nav a:not(:last-child){display:none}.stat{border-right:0!important;padding:22px 0!important;border-bottom:1px solid #4A6BDB}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
 </head>
 <body>
 <div style="font-family: 'Manrope', Arial, sans-serif; color: #1A2233; background: #FBF8F3; width: 100%">
@@ -32,160 +55,289 @@ a{color:#C24A06}a:hover{color:#A63D00}
       <span style="width: 30px; height: 30px; border-radius: 8px; background: #FF6B1A; position: relative; display: block"><span style="position: absolute; right: 5px; bottom: 5px; width: 10px; height: 10px; border-radius: 50%; background: #1B3FC4"></span></span>
       <span style="font-family: 'Outfit', Arial, sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.3px">Calavi Innov Space</span>
     </a>
-    <nav style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap; font-size: 14px; font-weight: 600">
-      <a href="#programme" style="color: #3E4757; text-decoration: none">Le programme</a>
-      <a href="#methode" style="color: #3E4757; text-decoration: none">Méthode</a>
-      <a href="#parcours" style="color: #3E4757; text-decoration: none">Parcours</a>
+    <nav aria-label="Navigation principale" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 14px; font-weight: 600">
+      <a href="#approche" style="color: #3E4757; text-decoration: none">Notre approche</a>
+      <a href="#activites" style="color: #3E4757; text-decoration: none">Activités</a>
+      <a href="#contribuer" style="color: #3E4757; text-decoration: none">S'engager</a>
+      <a href="#partenaires" style="color: #3E4757; text-decoration: none">Partenaires</a>
       <a href="#faq" style="color: #3E4757; text-decoration: none">Questions</a>
-      <a href="#rejoindre" style="background: #1B3FC4; color: #F4F1EA; text-decoration: none; padding: 12px 20px; border-radius: 10px">S'inscrire</a>
+      <a href="#rejoindre" style="background: #1B3FC4; color: #F4F1EA; text-decoration: none; padding: 12px 20px; border-radius: 10px">Rejoindre</a>
     </nav>
   </div>
 </header>
 
+<!-- ACCUEIL -->
 <section id="top" style="padding: 64px 0 0">
   <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 56px; align-items: center">
-    <div style="display: flex; flex-direction: column; gap: 30px; padding-bottom: 24px">
-      <span style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: #FFE6D5; color: #A63D00; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B1A"></span>Inscriptions ouvertes · Cohorte 1</span>
-      <h1 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 76px; font-weight: 700; line-height: 0.98; letter-spacing: -2.6px; color: #1B3FC4">À Calavi, un lieu pour mettre ses idées <span style="color: #FF6B1A">à l'épreuve.</span></h1>
-      <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #3E4757; max-width: 520px">Calavi Innov Space est un centre communautaire ouvert aux étudiants et aux jeunes diplômés de la commune. On y vient avancer sur un projet avec un mentor, et l'entrée est gratuite.</p>
+    <div style="display: flex; flex-direction: column; gap: 28px; padding-bottom: 24px">
+      <span style="align-self: flex-start; display: flex; align-items: center; gap: 10px; background: #FFE6D5; color: #A63D00; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF6B1A"></span>Abomey-Calavi · Appel à bénévoles le 4 décembre 2026</span>
+      <h1 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -2px; color: #1B3FC4">Un espace pour apprendre en faisant, <span style="color: #FF6B1A">ensemble.</span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #3E4757; max-width: 540px">Calavi Innov Space est une initiative portée par des jeunes d'Abomey-Calavi, pour les jeunes de la commune. Quelle que soit votre filière, vous pourrez y accéder à des outils, participer à des ateliers et à des projets, rencontrer d'autres disciplines et donner forme à vos idées.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px">
-        <a href="#rejoindre" style="display: flex; align-items: center; gap: 10px; background: #FF6B1A; color: #1A2233; text-decoration: none; padding: 17px 28px; border-radius: 12px; font-weight: 700; font-size: 16px">Rejoindre la cohorte <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a href="#volontaires" style="background: transparent; color: #1B3FC4; text-decoration: none; padding: 15px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; border: 2px solid #1B3FC4">Devenir mentor</a>
+        <a class="btn btn-o" href="#rejoindre">Rejoindre la communauté <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A2233" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a class="btn btn-b" href="#activites">Découvrir les activités</a>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 8px; font-size: 14px; color: #5A6474">
-        <span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B3FC4" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Aucune sélection à l'entrée</span>
-        <span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B3FC4" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Près du campus</span>
-      </div>
+      <p style="margin: 0; font-size: 15px; color: #5A6474">Vous voulez transmettre ou soutenir le projet&nbsp;? <a href="#contribuer" style="font-weight: 700">Devenir bénévole ou mentor</a> · <a href="#partenaires" style="font-weight: 700">Devenir partenaire</a></p>
     </div>
     <div style="position: relative; height: 600px">
       <img src="hero.jpg" fetchpriority="high" alt="Deux jeunes femmes travaillent ensemble sur leurs ordinateurs portables" style="position: absolute; top: 0; right: 0; bottom: 0; left: 48px; width: calc(100% - 48px); height: 100%; object-fit: cover; object-position: 50% 40%; border-radius: 32px 32px 0 0; display: block">
-      <div style="position: absolute; left: 0; bottom: 56px; background: #FBF8F3; border-radius: 20px; padding: 22px 26px; display: flex; align-items: center; gap: 18px; box-shadow: 0 18px 40px rgba(26,34,51,.14)">
-        <span style="font-family: 'Outfit', Arial, sans-serif; font-size: 48px; font-weight: 700; color: #1B3FC4; letter-spacing: -1.5px; line-height: 1">300</span>
-        <span style="font-size: 13px; line-height: 1.45; color: #3E4757; max-width: 150px">jeunes à accompagner au démarrage</span>
+      <div style="position: absolute; left: 0; bottom: 56px; background: #FBF8F3; border-radius: 20px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 18px 40px rgba(26,34,51,.14); max-width: 260px">
+        <span style="font-family: 'Outfit', Arial, sans-serif; font-size: 22px; font-weight: 700; color: #1B3FC4; letter-spacing: -0.4px; line-height: 1.1">Accéder. Pratiquer. Se relier.</span>
+        <span style="font-size: 13px; line-height: 1.45; color: #3E4757">Les trois piliers du centre</span>
       </div>
       <div style="position: absolute; right: 28px; top: 28px; width: 64px; height: 64px; border-radius: 18px; background: #FF6B1A"><span style="position: absolute; right: 11px; bottom: 11px; width: 18px; height: 18px; border-radius: 50%; background: #1B3FC4"></span></div>
     </div>
   </div>
 </section>
 
-<section style="background: #1B3FC4; color: #F4F1EA">
+<!-- PREMIERS OBJECTIFS -->
+<section style="background: #1B3FC4; color: #F4F1EA" aria-label="Premiers objectifs du centre">
+  <div class="wrap" style="padding-top: 28px; padding-bottom: 8px"><span class="eb" style="color: #C3D0F6">Nos premiers objectifs</span></div>
   <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
-    <div style="padding: 40px 32px 40px 0; border-right: 1px solid #4A6BDB"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -1.2px">300</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">jeunes attendus pour la première vague</div></div>
-    <div style="padding: 40px 32px; border-right: 1px solid #4A6BDB"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -1.2px; color: #FFB27D">40 %</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">des places pour des jeunes femmes, au moins</div></div>
-    <div style="padding: 40px 0 40px 32px"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -1.2px">0 F</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">à payer pour entrer</div></div>
+    <div class="stat" style="padding: 24px 32px 32px 0; border-right: 1px solid #4A6BDB"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap">300</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">jeunes touchés par au moins une activité</div></div>
+    <div class="stat" style="padding: 24px 32px 32px; border-right: 1px solid #4A6BDB"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap">24</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">activités pratiques organisées</div></div>
+    <div class="stat" style="padding: 24px 32px 32px; border-right: 1px solid #4A6BDB"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap">8</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">projets collectifs menés jusqu'au prototype ou à la démonstration</div></div>
+    <div class="stat" style="padding: 24px 0 32px 32px"><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; color: #FFB27D">40 %</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 6px">de jeunes femmes, au moins, parmi les membres actifs</div></div>
+  </div>
+  <div class="wrap" style="padding-bottom: 28px"><p style="margin: 0; font-size: 13px; color: #C3D0F6">Ce sont des objectifs de départ, pas des résultats. Ils seront ajustés selon les ressources réunies et les enseignements des premiers mois.</p></div>
+</section>
+
+<!-- POURQUOI CIS EXISTE -->
+<section id="pourquoi" style="padding: 128px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 72px; align-items: end">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <span class="eb" style="color: #C24A06">Pourquoi CIS existe</span>
+        <h2 class="h2" style="color: #1B3FC4">Entre ce que l'on sait et ce que l'on sait faire, il y a la pratique.</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <p class="lead">Abomey-Calavi accueille le principal campus de l'Université d'Abomey-Calavi et une grande diversité de filières. Les jeunes y acquièrent des connaissances solides. Les occasions de les mettre à l'épreuve, elles, restent inégalement réparties : manipuler un équipement, conduire un projet, travailler avec une autre discipline, présenter son travail devant un public.</p>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 18px 20px; background: #F3EEE5; border-radius: 16px">
+          <span style="font-family: 'Outfit', Arial, sans-serif; font-size: 36px; font-weight: 700; color: #1B3FC4; letter-spacing: -1px; white-space: nowrap">62 175</span>
+          <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; line-height: 1.5">étudiants inscrits à l'UAC en 2023-2024, dont 80,5 % sur le campus d'Abomey-Calavi.</span><p class="src">Source : annuaire statistique de l'UAC 2023-2024.</p></div>
+        </div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px">
+      <div style="background: #F3EEE5; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 class="h3" style="font-size: 20px">L'accès aux outils</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3E4757">Un ordinateur, une connexion stable ou du matériel technique représentent un investissement lourd pour beaucoup d'étudiants et de jeunes diplômés.</p></div>
+      <div style="background: #F3EEE5; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 class="h3" style="font-size: 20px">Les occasions d'expérimenter</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3E4757">Tester une idée, se tromper, corriger et recommencer demande du temps, un lieu et du matériel. Ces occasions sont plus rares que les cours.</p></div>
+      <div style="background: #F3EEE5; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 class="h3" style="font-size: 20px">Les rencontres entre filières</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3E4757">Un projet a souvent besoin d'un codeur, d'une rédactrice, d'un designer et de quelqu'un qui connaît le terrain. Ces profils se croisent peu.</p></div>
+      <div style="background: #F3EEE5; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><h3 class="h3" style="font-size: 20px">Choisir le bon problème</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #3E4757">Maîtriser un outil ne suffit pas à trouver une solution utile. Observer un milieu, comprendre un besoin et chercher l'information s'apprennent aussi en pratiquant.</p></div>
+    </div>
+    <p class="lead" style="max-width: 820px">CIS veut réunir ces conditions au plus près des jeunes, en complément des établissements d'enseignement, des centres de formation, des incubateurs et des programmes qui existent déjà. Le centre aide les jeunes à mieux profiter de ce qu'ils apprennent et des opportunités qui s'offrent à eux.</p>
   </div>
 </section>
 
-<section id="programme" style="padding: 128px 0">
-  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 72px">
-    <div style="display: flex; flex-direction: column; gap: 22px">
-      <span class="eb" style="color: #C24A06">Le constat</span>
-      <h2 class="h2" style="color: #1B3FC4">Les jeunes de Calavi ont des idées. Il leur manque un endroit où les essayer.</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #3E4757">La commune accueille l'Université d'Abomey-Calavi et des milliers de jeunes diplômés. Beaucoup ont appris énormément sans jamais appliquer ce savoir à un vrai problème, ni trouver quelqu'un vers qui se tourner quand ça bloque. Voici ce que l'équipe observe au quotidien.</p>
-    </div>
-    <div style="display: flex; flex-direction: column">
-      <div style="display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid #E2DCD0"><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #C24A06">01</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">Peu de lieux pour pratiquer</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Les espaces d'innovation existants sont loin pour beaucoup, et le trajet coûte cher. Un endroit gratuit avec une connexion stable reste rare.</p></div></div>
-      <div style="display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid #E2DCD0"><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #C24A06">02</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">Peu de mise en situation</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Les cours apportent des savoirs. Prendre la parole en public ou tenir un projet jusqu'au bout, en revanche, se travaille peu.</p></div></div>
-      <div style="display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid #E2DCD0"><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #C24A06">03</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">Un réseau trop mince</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Les stages et les concours circulent de bouche à oreille. Le codeur ne rencontre jamais le commercial, l'étudiant en santé jamais l'ingénieur.</p></div></div>
-      <div style="display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 28px 0; border-top: 1px solid #E2DCD0; border-bottom: 1px solid #E2DCD0"><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #C24A06">04</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">La peur de se lancer</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">On connaît peu de jeunes d'ici qui ont lancé quelque chose et qui en parlent. Entreprendre passe souvent pour un plan B.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="methode" style="background: #1A2233; color: #F4F1EA; padding: 128px 0">
+<!-- NOTRE APPROCHE -->
+<section id="approche" style="background: #1A2233; color: #F4F1EA; padding: 128px 0">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 64px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 22px; max-width: 680px"><span class="eb" style="color: #FFB27D">Notre méthode</span><h2 class="h2">Vous travaillez sur un projet, un mentor vous suit.</h2></div>
-      <p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 1.7; color: #C3D0F6">Les cours restent à l'école et à l'université. Au centre, vous pratiquez. Quand vous êtes prêt, on vous dirige vers les incubateurs, les programmes publics ou les employeurs qui existent déjà.</p>
+      <div style="display: flex; flex-direction: column; gap: 22px; max-width: 640px"><span class="eb" style="color: #FFB27D">Notre approche</span><h2 class="h2">Accéder, pratiquer, se relier.</h2></div>
+      <p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.7; color: #C3D0F6">Innover commence par la capacité à comprendre son environnement : observer, questionner, analyser, puis imaginer des réponses adaptées. Ces capacités se construisent en pratiquant, avec d'autres. Trois orientations guident tout ce que fait le centre, et elles avancent ensemble.</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1px; background: #3E4757; border: 1px solid #3E4757; border-radius: 24px; overflow: hidden">
-      <div style="background: #1A2233; padding: 40px 32px; display: flex; flex-direction: column; gap: 18px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 6M18.5 14.6c1.6.8 2.6 2.6 3 5.4"></path></svg><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Coacher</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C3D0F6">Un mentor regarde où vous en êtes et vous aide quand ça coince.</p></div>
-      <div style="background: #1A2233; padding: 40px 32px; display: flex; flex-direction: column; gap: 18px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Orienter</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C3D0F6">L'équipe repère chaque semaine les stages, concours et appels à candidatures, puis vous aide à monter le dossier.</p></div>
-      <div style="background: #1A2233; padding: 40px 32px; display: flex; flex-direction: column; gap: 18px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M14.5 6.5 17.5 3.5l3 3-3 3M20.5 6.5H13a5 5 0 0 0-5 5v9"></path><path d="M4 17l4 4 4-4"></path></svg><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Mettre en situation</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C3D0F6">Vous travaillez sur des problèmes de la commune, comme les déchets, l'eau ou le petit commerce, et vous présentez le résultat devant un public.</p></div>
-      <div style="background: #1A2233; padding: 40px 32px; display: flex; flex-direction: column; gap: 18px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF6B1A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 7-8 7ZM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5Z"></path></svg><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Faire germer</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C3D0F6">Quand quelqu'un se révèle, on le suit de près jusqu'à ce que son projet tienne debout.</p></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+      <article style="background: #232C3F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+        <img src="etudiants.jpg" alt="Un groupe de jeunes en réunion autour d'une table de travail" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; display: block">
+        <div style="padding: 30px 28px 34px; display: flex; flex-direction: column; gap: 12px">
+          <h3 class="h3" style="font-size: 28px; color: #FF6B1A">Accéder</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">Une connexion, des ordinateurs, du matériel d'électronique, des espaces de travail, de l'information et des personnes ressources. Ces ressources sont réunies progressivement : les premières activités se tiennent dans des salles prêtées par des partenaires, puis un local avec des plages d'accès libre prendra le relais.</p>
+        </div>
+      </article>
+      <article style="background: #232C3F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+        <img src="mentor.jpg" alt="Une jeune femme montre du code à un jeune homme sur un ordinateur portable" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; display: block">
+        <div style="padding: 30px 28px 34px; display: flex; flex-direction: column; gap: 12px">
+          <h3 class="h3" style="font-size: 28px; color: #FF6B1A">Pratiquer</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">Manipuler un outil, tester une idée, résoudre un problème, présenter ce qu'on a fait. Ateliers, expériences scientifiques, initiation au code ou à l'électronique, défis, projets d'équipe : on progresse en réalisant, à son niveau, et on apprend aussi de ses erreurs.</p>
+        </div>
+      </article>
+      <article style="background: #232C3F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+        <img src="diplomes.jpg" alt="Une salle pleine de jeunes lors d'une rencontre" loading="lazy" style="width: 100%; height: 220px; object-fit: cover; object-position: 50% 70%; display: block">
+        <div style="padding: 30px 28px 34px; display: flex; flex-direction: column; gap: 12px">
+          <h3 class="h3" style="font-size: 28px; color: #FF6B1A">Se relier</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">Un étudiant en informatique aide une étudiante en lettres à prendre en main un outil. Elle l'aide en retour à rédiger et à présenter son projet. Les membres apprennent les uns des autres, rencontrent des professionnels et des mentors, et découvrent des opportunités.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section style="padding: 128px 0">
+<!-- POUR QUI -->
+<section id="pour-qui" style="padding: 128px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+      <span class="eb" style="color: #C24A06">À qui s'adresse CIS</span>
+      <h2 class="h2" style="color: #1B3FC4">Toutes les filières ont leur place.</h2>
+      <p class="lead">CIS est ouvert aux jeunes d'Abomey-Calavi, quels que soient leur parcours et leur niveau d'expérience. Les problèmes réels sont rarement purement techniques : pour les comprendre et les résoudre, il faut souvent croiser plusieurs regards. Chacun peut apprendre ici, et chacun a quelque chose à apporter.</p>
+    </div>
+    <ul class="chips" aria-label="Disciplines représentées">
+      <li>Informatique et numérique</li><li>Sciences et mathématiques</li><li>Ingénierie et technologies</li><li>Lettres, langues et sciences humaines</li><li>Arts, design et création</li><li>Communication et médias</li><li>Gestion, économie et entrepreneuriat</li><li>Agriculture, environnement et climat</li><li>Et bien d'autres</li>
+    </ul>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 0 48px">
+      <ul class="rule-list">
+        <li><h3 class="h3" style="font-size: 19px">Vous voulez découvrir</h3><p>Sans idée précise ni compétence technique, vous venez explorer un domaine, écouter un talk ou essayer un outil.</p></li>
+        <li><h3 class="h3" style="font-size: 19px">Vous êtes étudiant</h3><p>Vous voulez appliquer vos cours, manipuler, expérimenter et travailler sur des cas concrets.</p></li>
+        <li><h3 class="h3" style="font-size: 19px">Vous êtes jeune diplômé</h3><p>Vous continuez à développer vos compétences, à construire des réalisations que vous pourrez montrer et à élargir votre réseau.</p></li>
+      </ul>
+      <ul class="rule-list">
+        <li><h3 class="h3" style="font-size: 19px">Vous êtes passionné</h3><p>Sciences, technologies, création : vous cherchez des gens avec qui partager et des projets où vous lancer.</p></li>
+        <li><h3 class="h3" style="font-size: 19px">Vous portez une idée</h3><p>Vous cherchez des ressources, des collaborateurs d'autres filières ou un regard extérieur pour la faire avancer.</p></li>
+        <li><h3 class="h3" style="font-size: 19px">Vous voulez transmettre</h3><p>Vous savez faire quelque chose et vous avez envie de le partager avec d'autres jeunes.</p></li>
+      </ul>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); border-radius: 28px; overflow: hidden; background: #F3EEE5">
+      <div style="background: #1B3FC4; color: #F4F1EA; padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; align-content: center">
+        <div><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap">41,7 %</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 4px">de femmes dans toute l'UAC</div></div>
+        <div><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; color: #FFB27D">24,1 %</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 4px">en sciences (FAST)</div></div>
+        <div><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; color: #FFB27D">21,0 %</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 4px">en informatique (IFRI)</div></div>
+        <div><div style="font-family: 'Outfit', Arial, sans-serif; font-size: clamp(30px, 8vw, 44px); font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; color: #FFB27D">14,7 %</div><div style="font-size: 14px; color: #DCE4FB; margin-top: 4px">en maths et physique (IMSP)</div></div>
+      </div>
+      <div style="padding: 44px 40px; display: flex; flex-direction: column; gap: 18px; justify-content: center">
+        <h3 class="h3" style="font-size: 30px; color: #1B3FC4; letter-spacing: -0.5px">Plus de place pour les jeunes femmes dans les sciences et les technologies.</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3E4757">Les écarts de représentation entre filières restent marqués à l'UAC, en particulier en sciences, en informatique et en mathématiques. CIS veut faciliter leur accès aux équipements et aux activités scientifiques, technologiques et créatives, et leur confier des responsabilités dans la communauté : animer un club, conduire un projet, coordonner un pôle.</p>
+        <p class="src">Part des femmes parmi les inscrits, 2023-2024. Source : annuaire statistique de l'UAC 2023-2024.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITÉS -->
+<section id="activites" style="background: #F3EEE5; padding: 128px 0">
+  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px 80px">
+    <div style="display: flex; flex-direction: column; gap: 18px">
+      <span class="eb" style="color: #C24A06">Les activités</span>
+      <h2 class="h2" style="color: #1B3FC4">Ce que l'on fera concrètement à CIS.</h2>
+      <p class="lead">Les activités démarrent progressivement, d'abord dans des salles partenaires. Voici les formats prévus. Le programme sera annoncé aux membres au fur et à mesure, en tenant compte des niveaux : initiations, démonstrations, séances guidées ou projets en équipe.</p>
+      <p style="margin: 0; display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; background: #FFFFFF; border-radius: 12px; padding: 12px 16px; font-size: 14px; color: #3E4757"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF6B1A" aria-hidden="true"></span>Activités prévues, en cours de lancement</p>
+    </div>
+    <ul class="rule-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); column-gap: 32px">
+      <li><h3 class="h3" style="font-size: 18px">Talks et rencontres</h3><p>Des professionnels, chercheurs, créateurs et entrepreneurs racontent leur métier et répondent aux questions.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Ateliers de découverte</h3><p>Outils numériques, recherche d'information, démarche scientifique : une séance pour se lancer.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Code, électronique et robotique</h3><p>Des initiations guidées, puis de petites réalisations en équipe.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Fabrication et prototypage</h3><p>Concevoir, assembler, imprimer en 3D, à mesure que l'équipement est réuni.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Projets interdisciplinaires</h3><p>Des équipes de filières différentes autour d'un problème concret, jusqu'au prototype ou à la démonstration.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Défis et hackathons</h3><p>Des temps forts pour résoudre un problème en équipe, dans un délai court.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Clubs thématiques</h3><p>Créés et animés par les membres, autour d'un domaine ou d'une passion.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Écriture et prise de parole</h3><p>Rédiger, présenter, défendre son travail devant un public.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Mentorat et partage d'expérience</h3><p>Des échanges avec des personnes qui sont passées par là.</p></li>
+      <li><h3 class="h3" style="font-size: 18px">Rencontres communautaires</h3><p>Une par trimestre, avec la présentation des réalisations des membres.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours" style="padding: 128px 0">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
-    <div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px"><span class="eb" style="color: #C24A06">À qui s'adresse le programme</span><h2 class="h2" style="color: #1B3FC4">Les étudiants, les jeunes diplômés, et à travers eux les collégiens.</h2></div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
-      <div style="display: flex; flex-direction: column; gap: 22px">
-        <img src="etudiants.jpg" alt="Un groupe de jeunes en réunion autour d'une table" style="width: 100%; height: 380px; object-fit: cover; border-radius: 24px; display: block">
-        <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C24A06">Étudiants</span><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Testez une idée pendant vos études</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Vous avez une idée ou juste l'envie d'essayer quelque chose en parallèle des cours. Venez avec, on part de là.</p></div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 22px">
-        <img src="diplomes.jpg" alt="Une salle pleine de jeunes lors d'un événement tech" style="width: 100%; height: 380px; object-fit: cover; object-position: 50% 70%; border-radius: 24px; display: block">
-        <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C24A06">Jeunes diplômés</span><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Arrivez prêt devant un employeur</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Le diplôme est en poche et le premier poste se fait attendre. On reprend avec vous le CV et la présentation de votre projet, puis on vous présente à des professionnels.</p></div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 22px">
-        <img src="colleges.jpg" alt="Une jeune femme accompagne une collégienne sur un ordinateur portable" style="width: 100%; height: 380px; object-fit: cover; object-position: 50% 35%; border-radius: 24px; display: block">
-        <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C24A06">Collégiens</span><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 24px; font-weight: 600">Découvrez tôt ce qui vous plaît</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Les étudiants du centre guident les plus jeunes. Chacun transmet ce qu'il sait déjà faire.</p></div>
-      </div>
+    <div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
+      <span class="eb" style="color: #C24A06">Le parcours des membres</span>
+      <h2 class="h2" style="color: #1B3FC4">Chacun trace son chemin.</h2>
+      <p class="lead">Il n'existe pas de parcours obligatoire. On peut avancer à son rythme, changer de domaine en route et prendre des responsabilités quand on se sent prêt.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 14px; border-top: 3px solid #5B7BE3; padding-top: 26px"><h3 class="h3" style="font-size: 26px; letter-spacing: -0.5px">Commencer par découvrir</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3E4757">Un talk, puis un atelier. Vous rejoignez un club, apprenez à utiliser un outil, contribuez à un projet collectif. Quelques mois plus tard, c'est peut-être vous qui animez la séance.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; border-top: 3px solid #1B3FC4; padding-top: 26px"><h3 class="h3" style="font-size: 26px; letter-spacing: -0.5px">Faire avancer une idée</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3E4757">Vous arrivez avec un projet déjà réfléchi. Vous trouvez des ressources, des collaborateurs d'autres filières, l'avis de mentors, et un public pour tester ce que vous construisez.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 14px; border-top: 3px solid #FF6B1A; padding-top: 26px"><h3 class="h3" style="font-size: 26px; letter-spacing: -0.5px">Rencontrer et élargir son horizon</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3E4757">Vous venez d'abord pour les gens : échanger avec des jeunes d'autres disciplines, découvrir des métiers, rejoindre un pôle bénévole et aider à faire vivre le centre.</p></div>
+    </div>
+    <div style="background: #1B3FC4; color: #F4F1EA; border-radius: 28px; padding: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px 48px">
+      <div style="display: flex; flex-direction: column; gap: 12px"><h3 class="h3" style="font-size: 26px">Où cela peut mener</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">Selon ce que chacun vient chercher. L'entrepreneuriat est une voie parmi d'autres : quand un projet est assez mûr, CIS met son porteur en relation avec des structures d'accompagnement.</p></div>
+      <ul style="margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.9; color: #F4F1EA">
+        <li>Des compétences mieux maîtrisées</li>
+        <li>Des projets personnels ou collectifs réalisés</li>
+        <li>La participation à des concours et des challenges</li>
+        <li>Des stages et des opportunités professionnelles</li>
+        <li>La poursuite d'études ou une spécialisation</li>
+        <li>Une orientation vers un incubateur, quand le projet le justifie</li>
+        <li>Un engagement comme bénévole, mentor ou responsable de club</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="parcours" style="background: #F3EEE5; padding: 128px 0">
-  <div class="wrap" style="display: flex; flex-direction: column; gap: 64px">
-    <div style="display: flex; flex-direction: column; gap: 22px; max-width: 760px"><span class="eb" style="color: #C24A06">Comment ça se passe</span><h2 class="h2" style="color: #1B3FC4">De la première visite à un stage, un emploi ou une entreprise.</h2></div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px; position: relative">
-      <div style="display: flex; flex-direction: column; gap: 16px; border-top: 3px solid #5B7BE3; padding-top: 28px"><span class="eb" style="color: #2B4499">Étape 1</span><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.5px">Découvrir</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3E4757">Vous participez à un atelier de lancement, puis à de petits défis en équipe. C'est le moment de voir ce qui vous attire.</p></div>
-      <div style="display: flex; flex-direction: column; gap: 16px; border-top: 3px solid #1B3FC4; padding-top: 28px"><span class="eb" style="color: #2B4499">Étape 2</span><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.5px">Construire</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3E4757">Vous choisissez un projet et formez une équipe avec des profils différents du vôtre. Un mentor vous suit. On teste, ça rate parfois, on recommence.</p></div>
-      <div style="display: flex; flex-direction: column; gap: 16px; border-top: 3px solid #FF6B1A; padding-top: 28px"><span class="eb" style="color: #C24A06">Étape 3</span><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.5px">Présenter, puis passer à la suite</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3E4757">Vous présentez votre travail devant un public. Ensuite, on vous aide à choisir où aller.</p></div>
-    </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
-      <div style="background: #1B3FC4; color: #F4F1EA; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 12px"><span class="eb" style="color: #FFB27D">Ensuite · Entreprendre</span><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3">Si votre projet tient debout, nous vous présentons aux incubateurs et aux programmes publics d'entrepreneuriat.</span></div>
-      <div style="background: #1B3FC4; color: #F4F1EA; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 12px"><span class="eb" style="color: #FFB27D">Ensuite · Travailler</span><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 22px; font-weight: 600; line-height: 1.3">Si vous visez un poste, vous recevez les offres repérées chaque semaine et nous relisons votre CV avant de vous mettre en contact avec des employeurs.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="volontaires" style="padding: 128px 0 0">
+<!-- CONTRIBUER : COMMUNAUTÉ, BÉNÉVOLES, MENTORS -->
+<section id="contribuer" style="padding: 0 0 128px">
   <div class="wrap">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); border-radius: 32px; overflow: hidden; background: #FF6B1A">
-      <img src="mentor.jpg" alt="Une mentore montre du code à un jeune sur un ordinateur portable" style="width: 100%; height: 100%; min-height: 460px; object-fit: cover; display: block">
-      <div style="padding: 64px 56px; display: flex; flex-direction: column; gap: 22px; justify-content: center; color: #1A2233">
-        <span class="eb">Appel à volontaires</span>
-        <h2 class="h2" style="font-size: 44px">Vous savez faire quelque chose ? Transmettez-le.</h2>
-        <p style="margin: 0; font-size: 17px; line-height: 1.7">Professionnels, entrepreneurs, enseignants ou étudiants en fin de cycle, vous pouvez suivre une équipe ou animer un atelier. Quelques heures par mois suffisent.</p>
-        <a href="#rejoindre" style="align-self: flex-start; background: #1A2233; color: #F4F1EA; text-decoration: none; padding: 17px 28px; border-radius: 12px; font-weight: 700; font-size: 16px">Proposer mon aide</a>
+      <img src="colleges.jpg" alt="Une jeune femme accompagne une plus jeune sur un ordinateur portable, en plein air" loading="lazy" style="width: 100%; height: 100%; min-height: 460px; object-fit: cover; object-position: 50% 35%; display: block">
+      <div style="padding: 56px; display: flex; flex-direction: column; gap: 20px; justify-content: center; color: #1A2233">
+        <span class="eb">Chacun peut contribuer</span>
+        <h2 class="h2" style="font-size: 44px">Une communauté qui se construit avec ses membres.</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7">Les membres de CIS apprennent, proposent et transmettent. Celui qui découvre un outil aujourd'hui peut animer l'atelier dans quelques mois. Vous pouvez participer aux activités, proposer ou animer un atelier, créer ou rejoindre un club, partager une compétence, accompagner un groupe, aider à l'organisation ou prêter du matériel.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7">Professionnels, enseignants, chercheurs, entrepreneurs, techniciens, créateurs ou étudiants expérimentés : l'engagement s'adapte à vos disponibilités. Un talk, une séance de mentorat, un coup de main régulier dans un pôle (communication, graphisme, vidéo, partenariats, mobilisation des ressources, animation).</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a class="btn btn-ink" href="[LIEN DU FORMULAIRE BÉNÉVOLES]">Devenir bénévole ou mentor</a>
+          <a class="btn" href="#rejoindre" style="border: 2px solid #1A2233; color: #1A2233; padding: 14px 24px">Rejoindre la communauté</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="faq" style="padding: 128px 0">
-  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 72px">
-    <div style="display: flex; flex-direction: column; gap: 22px"><span class="eb" style="color: #C24A06">Questions fréquentes</span><h2 class="h2" style="color: #1B3FC4">Avant de vous inscrire.</h2></div>
-    <div style="display: flex; flex-direction: column">
-      <div style="padding: 26px 0; border-top: 1px solid #E2DCD0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 20px; font-weight: 600">Faut-il payer quelque chose ?</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Non, l'accès au centre est gratuit.</p></div>
-      <div style="padding: 26px 0; border-top: 1px solid #E2DCD0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 20px; font-weight: 600">Faut-il déjà avoir un projet ?</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Non. Beaucoup arrivent avec une envie vague. Les premiers ateliers servent à la préciser.</p></div>
-      <div style="padding: 26px 0; border-top: 1px solid #E2DCD0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 20px; font-weight: 600">Y a-t-il une sélection ?</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">Aucune à l'entrée. Le centre est ouvert à tous les jeunes de la commune, avec une attention particulière aux jeunes femmes.</p></div>
-      <div style="padding: 26px 0; border-top: 1px solid #E2DCD0; border-bottom: 1px solid #E2DCD0; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 20px; font-weight: 600">Combien de temps faut-il y consacrer ?</h3><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #5A6474">[À PRÉCISER : nombre d'heures ou de séances par semaine.]</p></div>
+<!-- PARTENAIRES ET CONSTRUCTION PROGRESSIVE -->
+<section id="partenaires" style="background: #1A2233; color: #F4F1EA; padding: 128px 0">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 64px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 72px; align-items: end">
+      <div style="display: flex; flex-direction: column; gap: 18px"><span class="eb" style="color: #FFB27D">Partenaires</span><h2 class="h2">Un centre qui se construit pas à pas, avec ses partenaires.</h2></div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #C3D0F6">Établissements d'enseignement, entreprises, associations, institutions, partenaires techniques et financiers : chaque contribution élargit l'accès des jeunes aux ressources et aux opportunités. Une salle prêtée pour un samedi, un ordinateur, du temps de mentor, tout compte. Chaque apport est documenté et présenté dans les rapports du centre.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 12px; border-top: 3px solid #FF6B1A; padding-top: 24px"><span class="eb" style="color: #FFB27D">Étape 1</span><h3 class="h3" style="font-size: 24px">Mobiliser et lancer</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #C3D0F6">Réunir une équipe bénévole et une première communauté, organiser les premiers talks et ateliers dans des salles partenaires.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; border-top: 3px solid #4A6BDB; padding-top: 24px"><span class="eb" style="color: #C3D0F6">Étape 2</span><h3 class="h3" style="font-size: 24px">Développer et équiper</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #C3D0F6">Installer des activités régulières et des clubs, réunir les équipements, trouver un local permanent à Abomey-Calavi.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 12px; border-top: 3px solid #4A6BDB; padding-top: 24px"><span class="eb" style="color: #C3D0F6">Étape 3</span><h3 class="h3" style="font-size: 24px">Ouvrir et consolider</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #C3D0F6">Ouvrir l'espace avec des plages d'accès libre et un atelier de fabrication, puis présenter publiquement les réalisations des membres.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+      <div style="background: #232C3F; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 12px"><h3 class="h3" style="font-size: 20px">Déjà en place</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">L'équipe fondatrice, l'identité visuelle du projet, le document de présentation et l'appel à bénévoles du 4 décembre 2026.</p></div>
+      <div style="background: #232C3F; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 12px"><h3 class="h3" style="font-size: 20px">Engagements confirmés</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">Ils seront publiés ici dès qu'un accord sera signé. [À compléter au fil des engagements reçus.]</p></div>
+      <div style="background: #232C3F; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 12px"><h3 class="h3" style="font-size: 20px; color: #FF6B1A">Ce que nous recherchons</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #DCE4FB">Des salles, puis un local permanent ; des ordinateurs, une imprimante 3D, des kits d'électronique et de robotique ; une connexion internet et son abonnement ; des mentors ; des partenaires techniques et financiers.</p></div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 72px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 14px"><h3 class="h3" style="font-size: 26px">Comment contribuer</h3><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #C3D0F6">Nous préparons avec chaque partenaire une contribution précise, adaptée à ses moyens, et nous en rendons compte.</p><a class="btn btn-o" href="mailto:[ADRESSE E-MAIL]?subject=Partenariat%20Calavi%20Innov%20Space" style="align-self: flex-start">Devenir partenaire</a><p style="margin: 0; font-size: 13px; color: #C3D0F6">Écrivez-nous à [ADRESSE E-MAIL]</p></div>
+      <ul style="margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.9; color: #F4F1EA; columns: 2 220px; column-gap: 32px">
+        <li>Mettre un espace à disposition</li><li>Donner ou prêter des équipements</li><li>Ouvrir l'accès à des outils et ressources numériques</li><li>Apporter un appui technique</li><li>Animer une activité</li><li>Mentorer et accompagner des jeunes</li><li>Soutenir financièrement</li><li>Organiser une activité commune</li><li>Partager des opportunités</li>
+      </ul>
     </div>
   </div>
 </section>
 
+<!-- FAQ -->
+<section id="faq" style="padding: 128px 0">
+  <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 48px 80px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 18px"><span class="eb" style="color: #C24A06">Questions fréquentes</span><h2 class="h2" style="color: #1B3FC4">Vos questions, nos réponses.</h2><p class="lead">Si une réponse vous manque, écrivez-nous à [ADRESSE E-MAIL].</p></div>
+    <div class="faq">
+      <details><summary>Qui peut rejoindre CIS&nbsp;?</summary><p>Les jeunes d'Abomey-Calavi, de toutes les filières et de tous les niveaux d'expérience : étudiants, jeunes diplômés, jeunes en recherche d'orientation ou d'opportunités, passionnés de sciences, de technologies ou de création, porteurs d'idées. [Tranche d'âge à préciser.]</p></details>
+      <details><summary>Faut-il être étudiant&nbsp;?</summary><p>Non. Les jeunes diplômés, les jeunes en recherche d'orientation et les passionnés sont les bienvenus.</p></details>
+      <details><summary>Faut-il déjà avoir un projet&nbsp;?</summary><p>Non. Vous pouvez venir pour découvrir, apprendre ou rencontrer d'autres jeunes. Les projets naissent souvent en chemin, au contact des autres.</p></details>
+      <details><summary>Faut-il avoir des compétences techniques&nbsp;?</summary><p>Non. Les activités tiennent compte des niveaux : initiations, démonstrations, séances guidées, puis projets en équipe.</p></details>
+      <details><summary>Je viens d'une filière littéraire, artistique ou autre. Ai-je ma place&nbsp;?</summary><p>Oui. Rédaction, communication, design, compréhension des usages, organisation : un projet a besoin de ces compétences autant que de technique. La diversité des filières fait la richesse de la communauté.</p></details>
+      <details><summary>Comment devenir membre&nbsp;?</summary><p>En remplissant le formulaire d'inscription à la communauté : [LIEN DU FORMULAIRE].</p></details>
+      <details><summary>Comment participer aux activités&nbsp;?</summary><p>Les activités sont annoncées aux membres sur [CANAL À PRÉCISER : WhatsApp, réseaux sociaux, e-mail]. Les premières se tiendront dans des salles prêtées par des partenaires.</p></details>
+      <details><summary>Comment devenir bénévole ou mentor&nbsp;?</summary><p>Remplissez le formulaire bénévoles : [LIEN DU FORMULAIRE BÉNÉVOLES]. Vous rejoindrez un pôle selon vos compétences et vos disponibilités, ou interviendrez ponctuellement comme mentor.</p></details>
+      <details><summary>Les activités sont-elles gratuites&nbsp;?</summary><p>[Modalités à confirmer par l'équipe.] Le principe retenu : aucune contribution financière ne doit empêcher un jeune de participer.</p></details>
+      <details><summary>Où se trouve le centre&nbsp;?</summary><p>À Abomey-Calavi. Les premières activités auront lieu dans des salles prêtées par des partenaires. Un local permanent est en recherche, et son adresse sera publiée ici dès qu'il sera obtenu.</p></details>
+      <details><summary>Quels équipements sont accessibles aujourd'hui&nbsp;?</summary><p>Les équipements sont en cours de mobilisation auprès de partenaires et de donateurs : ordinateurs, connexion internet, imprimante 3D, kits d'électronique et de robotique. Nous indiquerons ici ce qui devient accessible, au fur et à mesure.</p></details>
+      <details><summary>Comment devenir partenaire&nbsp;?</summary><p>Écrivez-nous à [ADRESSE E-MAIL] ou utilisez le bouton « Devenir partenaire ». Nous vous présenterons le projet et les contributions possibles.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL FINAL -->
 <section id="rejoindre" style="background: #1B3FC4; color: #F4F1EA; position: relative; overflow: hidden">
   <div style="position: absolute; right: -80px; top: -80px; width: 360px; height: 360px; border-radius: 96px; border: 40px solid #2E55D6; box-sizing: border-box" aria-hidden="true"></div>
-  <div class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 72px">
-    <div style="display: flex; flex-direction: column; gap: 28px; max-width: 760px">
+  <div class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 26px; max-width: 820px">
       <h2 style="margin: 0; font-family: 'Outfit', Arial, sans-serif; font-size: 72px; font-weight: 700; line-height: 0.98; letter-spacing: -2.4px">Construisons-le <span style="color: #FF6B1A">ensemble.</span></h2>
-      <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #E4EAFC; max-width: 600px">Le centre démarre par un atelier de lancement avec les 30 premiers inscrits, le [DATE]. Le formulaire est en ligne.</p>
+      <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #E4EAFC; max-width: 640px">Calavi Innov Space se construit avec et pour les jeunes d'Abomey-Calavi. Vous voulez apprendre, explorer, expérimenter&nbsp;? Rejoignez la communauté. Vous avez des compétences à partager&nbsp;? Devenez bénévole ou mentor. Votre organisation veut contribuer&nbsp;? Parlons-en.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px">
-        <a href="[LIEN DU FORMULAIRE]" style="background: #FF6B1A; color: #1A2233; text-decoration: none; padding: 18px 30px; border-radius: 12px; font-weight: 700; font-size: 17px">Je m'inscris gratuitement</a>
-        <a href="#volontaires" style="color: #F4F1EA; text-decoration: none; padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 17px; border: 2px solid #4A6BDB">Je deviens mentor</a>
+        <a class="btn btn-o" href="[LIEN DU FORMULAIRE]" style="padding: 18px 30px; font-size: 17px">Rejoindre la communauté</a>
+        <a class="btn btn-line" href="[LIEN DU FORMULAIRE BÉNÉVOLES]">Devenir bénévole ou mentor</a>
+        <a class="btn btn-line" href="#partenaires">Devenir partenaire</a>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 40px; padding-top: 48px; border-top: 1px solid #4A6BDB">
-      <div style="display: flex; flex-direction: column; gap: 14px"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 7px; background: #FF6B1A; position: relative; display: block"><span style="position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px; border-radius: 50%; background: #F4F1EA"></span></span><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 18px; font-weight: 700">Calavi Innov Space</span></span><span style="font-size: 14px; line-height: 1.6; color: #C3D0F6">Coacher. Orienter. Faire germer.</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C3D0F6; font-size: 11px">Adresse</span><span style="font-size: 15px">[ADRESSE], Abomey-Calavi, Bénin</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C3D0F6; font-size: 11px">Horaires</span><span style="font-size: 15px">[JOURS ET HEURES D'OUVERTURE]</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C3D0F6; font-size: 11px">Contact</span><span style="font-size: 15px">[WHATSAPP] · [E-MAIL]</span></div>
+      <div style="display: flex; flex-direction: column; gap: 14px"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 26px; height: 26px; border-radius: 7px; background: #FF6B1A; position: relative; display: block"><span style="position: absolute; right: 4px; bottom: 4px; width: 8px; height: 8px; border-radius: 50%; background: #F4F1EA"></span></span><span style="font-family: 'Outfit', Arial, sans-serif; font-size: 18px; font-weight: 700">Calavi Innov Space</span></span><span style="font-size: 14px; line-height: 1.6; color: #C3D0F6">Accéder. Pratiquer. Se relier.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C3D0F6; font-size: 11px">Lieu</span><span style="font-size: 15px">Abomey-Calavi, Bénin. Premières activités dans des salles partenaires.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C3D0F6; font-size: 11px">Contact</span><span style="font-size: 15px">[NOM ET FONCTION]</span><span style="font-size: 15px">[+229 TÉLÉPHONE ET WHATSAPP]</span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="eb" style="color: #C3D0F6; font-size: 11px">E-mail</span><span style="font-size: 15px">[ADRESSE E-MAIL]</span></div>
     </div>
-    <div style="font-size: 13px; color: #C3D0F6">© 2026 Calavi Innov Space · Abomey-Calavi</div>
+    <div style="font-size: 13px; color: #C3D0F6">© 2026 Calavi Innov Space · Abomey-Calavi · Photos : Unsplash</div>
   </div>
 </section>
 
