@@ -122,6 +122,13 @@ function json_(o) {
 /** À lancer une fois depuis l'éditeur (et après tout changement de SHEET_ID). */
 function setup() {
   var sh = sheet_();
+  var ss = sh.getParent();
+  ss.setSpreadsheetTimeZone('Africa/Porto-Novo');
+  ['Feuille 1', 'Sheet1'].forEach(function (name) {
+    var f = ss.getSheetByName(name);
+    if (f && f.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(f);
+  });
+  if (sh.getLastRow() <= 1) PropertiesService.getScriptProperties().setProperty('COUNTER', '0');
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold').setBackground('#1B3FC4').setFontColor('#FFFFFF');
   sh.setFrozenRows(1);
   var col = HEADERS.indexOf('Statut') + 1;
