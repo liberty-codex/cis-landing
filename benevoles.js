@@ -14,8 +14,23 @@
   const clientRef = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 
   /* Période de candidature */
-  const closed = CFG.closeAt && Date.now() > Date.parse(CFG.closeAt);
-  if (closed) { $('#closed').hidden = false; send.disabled = true; }
+  const END = Date.parse(CFG.closeAt || '');
+  let closed = false;
+  const shut = () => {
+    closed = true; send.disabled = true;
+    form.hidden = true; $('#closed').hidden = false;
+    $('#cd-n').hidden = true; $('#cd-k').hidden = true; $('#cd-end').hidden = false;
+  };
+  const pad = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    const left = END - Date.now();
+    if (!(left > 0)) { shut(); return false; }
+    const s = Math.floor(left / 1000);
+    const u = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+    for (const k in u) { const el = $(`[data-u="${k}"]`); if (el) el.textContent = k === 'd' ? u.d : pad(u[k]); }
+    return true;
+  };
+  if (!isNaN(END) && tick()) { const timer = setInterval(() => { if (!tick()) clearInterval(timer); }, 1000); }
 
   /* Règles de validation (les mêmes sont appliquées par le serveur) */
   const URL_RE = /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i;
@@ -151,6 +166,7 @@
       const out = await res.json();
       if (!out || !out.ok) throw Object.assign(new Error('refused'), { server: out });
       $('#done-id').textContent = out.id;
+      $('#done-mail').textContent = data.email;
       const dlg = $('#done'); dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
       try { localStorage.removeItem(DRAFT_KEY); } catch (err) { /* rien */ }
       form.reset(); $('#draft').hidden = true; $$('.f', form).forEach((f) => f.classList.remove('is-ok', 'is-bad'));

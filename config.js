@@ -5,5 +5,5 @@
 */
 window.CIS_CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbzfd3epT9RN7p87S_itRyIFz6AFcvTs1ku7D5r6GhI3R9-je03n99YL3FRwqcvjj8PE8g/exec",
-  closeAt: "2026-12-14T23:59:59+01:00"
+  closeAt: "2026-12-15T00:00:00+01:00"
 };
