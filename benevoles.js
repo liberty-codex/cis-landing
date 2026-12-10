@@ -174,7 +174,7 @@
     } catch (err) {
       const s = err.server;
       if (s && s.error === 'validation' && s.fields) showError('Certaines réponses doivent être corrigées : ' + s.fields.map((f) => labels[f] || f).join(', ') + '.');
-      else if (s && s.error === 'closed') showError('Les candidatures sont closes depuis le 14 décembre 2026.');
+      else if (s && s.error === 'closed') showError('Les candidatures sont closes depuis le 20 décembre 2026.');
       else if (s && s.error === 'rate') showError('Une candidature vient déjà d\'être envoyée avec ces coordonnées. Patiente quelques minutes avant de réessayer.');
       else showError('L\'envoi n\'a pas abouti. Vérifie ta connexion et réessaie : tes réponses sont conservées. Si le problème continue, écris-nous sur <a href="https://wa.me/2290194568182">WhatsApp</a> ou à <a href="mailto:calavi.innovspace@gmail.com">calavi.innovspace@gmail.com</a>.');
     } finally {

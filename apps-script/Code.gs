@@ -15,7 +15,7 @@
 
 var SHEET_NAME = 'Candidatures';
 var TEMPLATE_SHEET = 'Modèle mail';
-var CLOSE_AT = new Date('2026-12-15T00:00:00+01:00'); // après le 14 décembre 2026
+var CLOSE_AT = new Date('2026-12-21T00:00:00+01:00'); // après le 20 décembre 2026
 var STATUTS = ['Nouvelle candidature', 'En cours d\'examen', 'Entretien', 'Retenue', 'Non retenue'];
 var POSTES = ['Graphisme', 'Community Management', 'Vidéaste', 'Motion Design', 'Chargé(e) de partenariats et de mobilisation des ressources'];
 var NIVEAUX = ['Débutant', 'Intermédiaire', 'Avancé'];
